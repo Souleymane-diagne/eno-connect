@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS public.support_requests (
   status text NOT NULL DEFAULT 'open'
     CHECK (status IN ('open', 'assigned', 'in_progress', 'resolved', 'closed')),
   location_ref text,
+  contact_phone text,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );

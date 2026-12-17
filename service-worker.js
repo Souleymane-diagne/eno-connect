@@ -1,5 +1,5 @@
 /* Service Worker PWA — ENO CONNECT */
-const CACHE_NAME = "eno-connect-pwa-v3";
+const CACHE_NAME = "eno-connect-pwa-v4";
 
 const CORE_ASSETS = [
   "/",

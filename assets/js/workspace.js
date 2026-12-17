@@ -92,11 +92,18 @@
   }
 
   function switchWorkspaceTab(tabName) {
+    var isAdmin = state.profile && (state.profile.role === "admin" || state.profile.is_super_admin === true);
+    var isCorrespondent = state.profile && state.profile.role === "correspondent";
+    if (tabName === "admin" && !isAdmin) tabName = "overview";
+    if (tabName === "parrainage" && isCorrespondent) tabName = "overview";
+
     document.querySelectorAll(".ws-tab").forEach(function (btn) {
+      if (btn.hidden) return;
       var active = btn.getAttribute("data-tab") === tabName;
-      btn.className = active
-        ? "ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#10243B] text-white"
-        : "ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100";
+      btn.classList.toggle("bg-[#10243B]", active);
+      btn.classList.toggle("text-white", active);
+      btn.classList.toggle("text-[#64748B]", !active);
+      btn.classList.toggle("hover:bg-slate-100", !active);
     });
 
     ["overview", "requests", "parrainage", "messages", "profile", "admin"].forEach(function (name) {
@@ -154,11 +161,12 @@
       avatarEl.src = window.EnoMedia ? window.EnoMedia.optimizeCloudinaryUrl(state.profile.avatar_url, 200) : state.profile.avatar_url;
     }
 
-    // Préremplir onglet Profil
+    // Préremplir onglet Profil et formulaire demande
     qs("prof-fullname").value = state.profile.full_name || "";
     qs("prof-phone").value = state.profile.phone || "";
     qs("prof-bio").value = state.profile.bio || "";
     if (qs("mentor-phone")) qs("mentor-phone").value = state.profile.phone || "";
+    if (qs("req-phone")) qs("req-phone").value = state.profile.phone || "";
 
     var detRes = await sb.from("student_details").select("*").eq("user_id", state.user.id).maybeSingle();
     if (detRes.error) checkMissingTableError(detRes.error);
@@ -183,10 +191,20 @@
       }
     }
 
-    // Montrer onglet Admin si admin / super_admin
-    var isAdmin = state.profile.role === "admin" || state.profile.is_super_admin;
+    // Permissions d'affichage strictes des onglets selon le rôle
+    var isAdmin = state.profile.role === "admin" || state.profile.is_super_admin === true;
+    var isCorrespondent = state.profile.role === "correspondent";
     var adminTabBtn = qs("admin-tab-btn");
-    if (adminTabBtn) adminTabBtn.classList.toggle("hidden", !isAdmin);
+    if (adminTabBtn) {
+      adminTabBtn.hidden = !isAdmin;
+      adminTabBtn.classList.toggle("hidden", !isAdmin);
+    }
+
+    var parrainageTabBtn = qs("parrainage-tab-btn");
+    if (parrainageTabBtn) {
+      parrainageTabBtn.hidden = isCorrespondent;
+      parrainageTabBtn.classList.toggle("hidden", isCorrespondent);
+    }
 
     // Montrer fiche parrain si mentor ou admin
     var mentorForm = qs("mentor-profile-form");
@@ -251,13 +269,24 @@
       card.appendChild(top);
 
       var catName = (req.request_categories && req.request_categories.name) || "Demande";
+      var reqPhone = req.contact_phone || (req.requester && req.requester.phone) || "";
+      var reqName = (req.requester && (req.requester.full_name || req.requester.email)) || "l'étudiant";
+
       var metaText = catName + " • Priorité : " + req.priority + (req.location_ref ? " • Lieu : " + req.location_ref : "");
       if (isStaff && req.requester) {
-        metaText += " • Par : " + (req.requester.full_name || req.requester.email);
-        if (req.requester.phone) metaText += " • Tél : " + req.requester.phone;
+        metaText += " • Par : " + reqName;
       }
       card.appendChild(el("p", "text-[11px] font-medium text-[#0D9488]", metaText));
       card.appendChild(el("p", "text-xs text-[#172033] leading-relaxed", req.description));
+
+      if (isStaff) {
+        var phoneLine = el(
+          "p",
+          "text-xs font-semibold " + (reqPhone ? "text-[#10243B]" : "text-amber-700"),
+          reqPhone ? ("📞 Tél / WhatsApp du demandeur : " + reqPhone) : "📞 Numéro WhatsApp non renseigné par le demandeur"
+        );
+        card.appendChild(phoneLine);
+      }
 
       // Pièces jointes privées (Signed URL)
       if (req.attachments && req.attachments.length) {
@@ -333,11 +362,16 @@
           actions.appendChild(msgReqBtn);
         }
 
-        if (req.requester && req.requester.phone) {
+        if (reqPhone) {
+          var myName = (state.profile && state.profile.full_name) || "un correspondant";
+          var myRole = roleLabel(state.profile);
+          var prefillMsg =
+            "Bonjour " + reqName + ", je suis " + myName + " (" + myRole + ") sur ENO CONNECT. " +
+            "Je vous contacte suite à votre demande « " + req.title + " » (" + catName + ") pour vous aider à la résoudre : ";
           var waBtn = createWhatsAppButton(
-            req.requester.phone,
-            "Bonjour " + (req.requester.full_name || "") + ", suite à votre demande sur ENO CONNECT (« " + req.title + " ») :",
-            "📱 WhatsApp"
+            reqPhone,
+            prefillMsg,
+            "📱 WhatsApp (" + reqPhone + ")"
           );
           if (waBtn) actions.appendChild(waBtn);
         }
@@ -397,18 +431,38 @@
           throw new Error("Pièce jointe trop lourde (max 10 Mo).");
         }
 
+        var phoneInputVal = qs("req-phone") ? qs("req-phone").value.trim() : "";
+        if (phoneInputVal) {
+          await state.sb.from("profiles").update({ phone: phoneInputVal }).eq("id", state.user.id);
+          if (state.profile) state.profile.phone = phoneInputVal;
+          if (qs("prof-phone")) qs("prof-phone").value = phoneInputVal;
+        }
+
+        var payload = {
+          requester_id: state.user.id,
+          category_id: qs("req-category").value || null,
+          title: qs("req-title").value.trim(),
+          description: qs("req-description").value.trim(),
+          priority: qs("req-priority").value,
+          location_ref: qs("req-location").value.trim() || null,
+          contact_phone: phoneInputVal || null
+        };
+
         var ins = await state.sb
           .from("support_requests")
-          .insert({
-            requester_id: state.user.id,
-            category_id: qs("req-category").value || null,
-            title: qs("req-title").value.trim(),
-            description: qs("req-description").value.trim(),
-            priority: qs("req-priority").value,
-            location_ref: qs("req-location").value.trim() || null
-          })
+          .insert(payload)
           .select()
           .single();
+
+        // Fallback si la colonne contact_phone n'a pas encore été ajoutée via 05_support_contact_phone.sql
+        if (ins.error && String(ins.error.message || "").indexOf("contact_phone") !== -1) {
+          delete payload.contact_phone;
+          ins = await state.sb
+            .from("support_requests")
+            .insert(payload)
+            .select()
+            .single();
+        }
 
         if (ins.error) throw ins.error;
 
@@ -432,6 +486,9 @@
 
         await window.EnoSupabase.logActivity("create_support_request", "support_requests", ins.data.id, {});
         form.reset();
+        if (qs("req-phone") && state.profile && state.profile.phone) {
+          qs("req-phone").value = state.profile.phone;
+        }
         toast("Votre demande a été enregistrée !");
         await loadCategoriesAndRequests();
       } catch (err) {

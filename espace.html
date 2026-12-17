@@ -106,11 +106,11 @@
     <!-- Barre onglets workspace -->
     <nav class="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap gap-1.5 shadow-sm" role="tablist" aria-label="Sections de l'espace">
       <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#10243B] text-white" data-tab="overview">Tableau de bord</button>
-      <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="requests">Demandes d'aide</button>
-      <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="parrainage">Parrainage</button>
+      <button id="requests-tab-btn" type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="requests">Demandes d'aide</button>
+      <button id="parrainage-tab-btn" type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="parrainage">Parrainage</button>
       <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="messages">Messagerie</button>
       <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="profile">Profil &amp; Photo</button>
-      <button id="admin-tab-btn" type="button" class="hidden ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="admin">Super Admin &amp; Correspondants</button>
+      <button id="admin-tab-btn" type="button" hidden class="hidden ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="admin">Super Admin &amp; Correspondants</button>
     </nav>
 
     <!-- TAB 1: TABLEAU DE BORD -->
@@ -162,7 +162,7 @@
           <label for="req-description" class="block text-xs font-semibold mb-1">Description détaillée</label>
           <textarea id="req-description" rows="4" required placeholder="Expliquez votre besoin..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></textarea>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid sm:grid-cols-2 gap-3">
           <div>
             <label for="req-priority" class="block text-xs font-semibold mb-1">Priorité</label>
             <select id="req-priority" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
@@ -176,6 +176,10 @@
             <label for="req-location" class="block text-xs font-semibold mb-1">Lieu ENO (optionnel)</label>
             <input id="req-location" type="text" placeholder="Ex. Accueil, Open Speace B" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
           </div>
+        </div>
+        <div>
+          <label for="req-phone" class="block text-xs font-semibold mb-1">Numéro de téléphone / WhatsApp (pour être contacté) *</label>
+          <input id="req-phone" type="tel" required placeholder="+221 77 123 45 67" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
         </div>
         <div>
           <label for="req-attachment" class="block text-xs font-semibold mb-1">Pièce jointe privée (PDF / image, max 10 Mo)</label>
