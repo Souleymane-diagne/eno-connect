@@ -153,6 +153,7 @@
           var fullName = qs("signup-fullname").value.trim();
           var username = qs("signup-username").value.trim().toLowerCase();
           var email = qs("signup-email").value.trim().toLowerCase();
+          var phone = qs("signup-phone") ? qs("signup-phone").value.trim() : "";
           var password = qs("signup-password").value;
           var filiere = qs("signup-filiere").value.trim();
           var niveau = qs("signup-niveau").value;
@@ -170,6 +171,7 @@
               data: {
                 full_name: fullName,
                 username: username || null,
+                phone: phone || null,
                 filiere: filiere || null,
                 niveau: niveau || null,
                 commune_origine: commune || null

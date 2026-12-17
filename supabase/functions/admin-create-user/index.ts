@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
     }
 
     const body = await req.json();
-    const { email, password, full_name, username, role, bio, specialties } = body;
+    const { email, password, full_name, username, role, bio, specialties, phone } = body;
 
     if (!email || !password || !full_name || !["correspondent", "mentor", "admin"].includes(role)) {
       return new Response(JSON.stringify({ error: "Champs requis invalides." }), {
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
       email: String(email).trim().toLowerCase(),
       password: String(password),
       email_confirm: true,
-      user_metadata: { full_name: String(full_name).trim(), username: username || null }
+      user_metadata: { full_name: String(full_name).trim(), username: username || null, phone: phone || null }
     });
 
     if (createErr || !created.user) {
@@ -79,6 +79,7 @@ Deno.serve(async (req) => {
         email: String(email).trim().toLowerCase(),
         username: username ? String(username).trim().toLowerCase() : null,
         full_name: String(full_name).trim(),
+        phone: phone ? String(phone).trim() : null,
         role,
         bio: bio || null,
         is_active: true

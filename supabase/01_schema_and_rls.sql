@@ -504,7 +504,15 @@ CREATE POLICY "profiles_select_authenticated" ON public.profiles
   USING (
     id = auth.uid()
     OR public.is_correspondent_or_admin()
-    OR role IN ('mentor', 'correspondent')
+    OR role IN ('mentor', 'correspondent', 'admin')
+    OR EXISTS (
+      SELECT 1 FROM public.mentorships ms
+      WHERE ms.mentor_id = auth.uid() AND ms.student_id = profiles.id
+    )
+    OR EXISTS (
+      SELECT 1 FROM public.conversations c
+      WHERE auth.uid() = ANY(c.participant_ids) AND profiles.id = ANY(c.participant_ids)
+    )
   );
 
 DROP POLICY IF EXISTS "profiles_insert_own" ON public.profiles;

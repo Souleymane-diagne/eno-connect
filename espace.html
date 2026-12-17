@@ -213,6 +213,10 @@
           <form id="mentor-profile-form" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
             <h3 class="text-base font-extrabold text-[#10243B]">Ma fiche Parrain</h3>
             <div>
+              <label for="mentor-phone" class="block text-xs font-semibold mb-1">Numéro WhatsApp / Téléphone</label>
+              <input id="mentor-phone" type="tel" placeholder="+221 77 123 45 67" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
               <label for="mentor-specialties" class="block text-xs font-semibold mb-1">Spécialités (séparées par virgule)</label>
               <input id="mentor-specialties" type="text" placeholder="Ex. Algorithmique, Mathématiques, Méthodologie" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
             </div>
@@ -239,7 +243,7 @@
         </div>
 
         <form id="new-conversation-form" class="space-y-2 border-b border-slate-100 pb-4">
-          <label for="conv-target-user" class="block text-xs font-semibold text-[#64748B]">Contacter un correspondant / parrain</label>
+          <label for="conv-target-user" class="block text-xs font-semibold text-[#64748B]">Démarrer une discussion avec :</label>
           <div class="flex gap-2">
             <select id="conv-target-user" class="flex-1 rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white"></select>
             <button type="submit" class="px-3 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold">Ouvrir</button>
@@ -334,8 +338,8 @@
               <input id="prof-fullname" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
             </div>
             <div>
-              <label for="prof-phone" class="block text-xs font-semibold mb-1">Téléphone</label>
-              <input id="prof-phone" type="text" placeholder="+221 ..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+              <label for="prof-phone" class="block text-xs font-semibold mb-1">Téléphone / WhatsApp (pour être contacté)</label>
+              <input id="prof-phone" type="tel" placeholder="+221 77 123 45 67" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
             </div>
           </div>
           <div class="grid sm:grid-cols-3 gap-3">
@@ -400,9 +404,15 @@
             </div>
           </div>
 
-          <div>
-            <label for="staff-email" class="block text-xs font-semibold mb-1">Adresse email *</label>
-            <input id="staff-email" type="email" required placeholder="correspondant@exemple.com" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="staff-email" class="block text-xs font-semibold mb-1">Adresse email *</label>
+              <input id="staff-email" type="email" required placeholder="correspondant@exemple.com" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            </div>
+            <div>
+              <label for="staff-phone" class="block text-xs font-semibold mb-1">Téléphone / WhatsApp</label>
+              <input id="staff-phone" type="tel" placeholder="+221 77 123 45 67" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            </div>
           </div>
 
           <div>

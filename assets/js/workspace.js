@@ -14,11 +14,41 @@
     mentors: [],
     mentorships: [],
     conversations: [],
+    contactsById: {},
     activeConversationId: null,
     notifications: [],
     pendingCompressed: null,
     realtimeChannel: null
   };
+
+  function buildWhatsAppUrl(rawPhone, prefillText) {
+    if (!rawPhone) return null;
+    var cleaned = String(rawPhone).replace(/[^\d+]/g, "");
+    if (cleaned.indexOf("+") === 0) cleaned = cleaned.slice(1);
+    else if (cleaned.indexOf("00") === 0) cleaned = cleaned.slice(2);
+    // Numéro sénégalais local à 9 chiffres (70, 75, 76, 77, 78...)
+    if (/^7\d{8}$/.test(cleaned)) {
+      cleaned = "221" + cleaned;
+    }
+    if (cleaned.length < 8) return null;
+    var url = "https://wa.me/" + cleaned;
+    if (prefillText) url += "?text=" + encodeURIComponent(prefillText);
+    return url;
+  }
+
+  function createWhatsAppButton(phone, prefillText, label) {
+    var url = buildWhatsAppUrl(phone, prefillText);
+    if (!url) return null;
+    var a = el(
+      "a",
+      "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition-colors",
+      label || "WhatsApp"
+    );
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
 
   function qs(id) {
     return document.getElementById(id);
@@ -73,6 +103,12 @@
       var panel = qs("panel-" + name);
       if (panel) panel.classList.toggle("hidden", name !== tabName);
     });
+
+    if (tabName === "messages" && state.sb && state.user) {
+      loadConversationsAndContacts();
+    } else if (tabName === "parrainage" && state.sb && state.user) {
+      loadParrainage();
+    }
   }
 
   function checkMissingTableError(error) {
@@ -122,6 +158,7 @@
     qs("prof-fullname").value = state.profile.full_name || "";
     qs("prof-phone").value = state.profile.phone || "";
     qs("prof-bio").value = state.profile.bio || "";
+    if (qs("mentor-phone")) qs("mentor-phone").value = state.profile.phone || "";
 
     var detRes = await sb.from("student_details").select("*").eq("user_id", state.user.id).maybeSingle();
     if (detRes.error) checkMissingTableError(detRes.error);
@@ -180,7 +217,7 @@
 
     var reqRes = await sb
       .from("support_requests")
-      .select("*, request_categories(name), attachments(id, file_name, storage_path, mime_type), requester:profiles!support_requests_requester_id_fkey(full_name, email)")
+      .select("*, request_categories(name), attachments(id, file_name, storage_path, mime_type), requester:profiles!support_requests_requester_id_fkey(id, full_name, email, phone)")
       .order("created_at", { ascending: false });
 
     if (reqRes.error) {
@@ -217,6 +254,7 @@
       var metaText = catName + " • Priorité : " + req.priority + (req.location_ref ? " • Lieu : " + req.location_ref : "");
       if (isStaff && req.requester) {
         metaText += " • Par : " + (req.requester.full_name || req.requester.email);
+        if (req.requester.phone) metaText += " • Tél : " + req.requester.phone;
       }
       card.appendChild(el("p", "text-[11px] font-medium text-[#0D9488]", metaText));
       card.appendChild(el("p", "text-xs text-[#172033] leading-relaxed", req.description));
@@ -240,7 +278,7 @@
         card.appendChild(attWrap);
       }
 
-      // Actions staff (Correspondant / Admin)
+      // Actions de contact & suivi
       if (isStaff) {
         var actions = el("div", "flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200");
         var sel = document.createElement("select");
@@ -252,7 +290,7 @@
           if (req.status === pair[0]) o.selected = true;
           sel.appendChild(o);
         });
-        var saveBtn = el("button", "px-3 py-1 rounded-lg bg-[#10243B] text-white text-xs font-semibold", "Mettre à jour");
+        var saveBtn = el("button", "px-3 py-1.5 rounded-lg bg-[#10243B] text-white text-[11px] font-semibold", "Mettre à jour");
         saveBtn.type = "button";
         saveBtn.onclick = async function () {
           var newStatus = sel.value;
@@ -280,26 +318,62 @@
         };
         actions.appendChild(sel);
         actions.appendChild(saveBtn);
+
+        if (req.requester_id && req.requester_id !== state.user.id) {
+          var msgReqBtn = el("button", "px-2.5 py-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-semibold", "💬 Message");
+          msgReqBtn.type = "button";
+          msgReqBtn.onclick = function () {
+            openOrCreateConversation({
+              targetUserId: req.requester_id,
+              title: "Demande : " + req.title,
+              type: "support",
+              requestId: req.id
+            });
+          };
+          actions.appendChild(msgReqBtn);
+        }
+
+        if (req.requester && req.requester.phone) {
+          var waBtn = createWhatsAppButton(
+            req.requester.phone,
+            "Bonjour " + (req.requester.full_name || "") + ", suite à votre demande sur ENO CONNECT (« " + req.title + " ») :",
+            "📱 WhatsApp"
+          );
+          if (waBtn) actions.appendChild(waBtn);
+        }
+
         card.appendChild(actions);
-      } else if (req.status === "resolved") {
-        // Évaluation étudiant sur demande résolue
-        var evalBtn = el("button", "text-xs font-semibold text-[#0D9488] hover:underline pt-1", "★ Évaluer la prise en charge");
-        evalBtn.type = "button";
-        evalBtn.onclick = async function () {
-          var ratingStr = window.prompt("Note de satisfaction (1 à 5) :", "5");
-          if (!ratingStr) return;
-          var rating = Math.min(5, Math.max(1, parseInt(ratingStr, 10) || 5));
-          var comment = window.prompt("Commentaire facultatif :", "") || "";
-          var ins = await state.sb.from("evaluations").insert({
-            evaluator_id: state.user.id,
-            request_id: req.id,
-            rating: rating,
-            comment: comment
-          });
-          if (ins.error) toast(ins.error.message, "error");
-          else toast("Merci pour votre évaluation !");
+      } else {
+        var stuActions = el("div", "flex flex-wrap items-center gap-3 pt-1");
+        var openMsgBtn = el("button", "text-xs font-semibold text-[#0D9488] hover:underline", "💬 Discuter avec un correspondant");
+        openMsgBtn.type = "button";
+        openMsgBtn.onclick = function () {
+          var existing = state.conversations.find(function (c) { return c.request_id === req.id; });
+          switchWorkspaceTab("messages");
+          if (existing) openConversation(existing);
         };
-        card.appendChild(evalBtn);
+        stuActions.appendChild(openMsgBtn);
+
+        if (req.status === "resolved") {
+          var evalBtn = el("button", "text-xs font-semibold text-[#10243B] hover:underline", "★ Évaluer la prise en charge");
+          evalBtn.type = "button";
+          evalBtn.onclick = async function () {
+            var ratingStr = window.prompt("Note de satisfaction (1 à 5) :", "5");
+            if (!ratingStr) return;
+            var rating = Math.min(5, Math.max(1, parseInt(ratingStr, 10) || 5));
+            var comment = window.prompt("Commentaire facultatif :", "") || "";
+            var ins = await state.sb.from("evaluations").insert({
+              evaluator_id: state.user.id,
+              request_id: req.id,
+              rating: rating,
+              comment: comment
+            });
+            if (ins.error) toast(ins.error.message, "error");
+            else toast("Merci pour votre évaluation !");
+          };
+          stuActions.appendChild(evalBtn);
+        }
+        card.appendChild(stuActions);
       }
 
       list.appendChild(card);
@@ -375,7 +449,7 @@
   /* -------------------- Parrainage -------------------- */
   async function loadParrainage() {
     var sb = state.sb;
-    var mRes = await sb.from("mentors").select("*, profile:profiles(id, full_name, avatar_url, bio)").eq("is_verified", true);
+    var mRes = await sb.from("mentors").select("*, profile:profiles(id, full_name, avatar_url, bio, phone)").eq("is_verified", true);
     if (mRes.error) {
       checkMissingTableError(mRes.error);
       return;
@@ -384,11 +458,19 @@
 
     var msRes = await sb
       .from("mentorships")
-      .select("*, student:profiles!mentorships_student_id_fkey(full_name), mentor:profiles!mentorships_mentor_id_fkey(full_name)")
+      .select("*, student:profiles!mentorships_student_id_fkey(id, full_name, phone), mentor:profiles!mentorships_mentor_id_fkey(id, full_name, phone)")
       .order("created_at", { ascending: false });
 
     state.mentorships = msRes.data || [];
     qs("kpi-mentorships").textContent = String(state.mentorships.length);
+
+    // Pré-remplir la fiche parrain de l'utilisateur courant si existante
+    var myMentor = state.mentors.find(function (m) { return m.user_id === state.user.id; });
+    if (myMentor) {
+      if (qs("mentor-specialties")) qs("mentor-specialties").value = (myMentor.specialties || []).join(", ");
+      if (qs("mentor-filiere")) qs("mentor-filiere").value = myMentor.filiere || "";
+      if (qs("mentor-bio")) qs("mentor-bio").value = myMentor.bio || "";
+    }
 
     renderMentors();
     renderMentorships();
@@ -418,23 +500,31 @@
       var info = el("div", "");
       info.appendChild(el("p", "font-bold text-sm text-[#10243B]", prof.full_name || "Parrain ENO"));
       info.appendChild(el("p", "text-[11px] text-[#0D9488] font-semibold", m.filiere || "Toutes filières"));
+      if (prof.phone) {
+        info.appendChild(el("p", "text-[11px] text-[#64748B]", "WhatsApp : " + prof.phone));
+      }
       top.appendChild(info);
       card.appendChild(top);
 
       card.appendChild(el("p", "text-xs text-[#64748B]", (m.specialties || []).join(", ") || m.bio || "Accompagnement méthodologique"));
 
       if (m.user_id !== state.user.id) {
+        var btnGroup = el("div", "space-y-2");
         var reqBtn = el("button", "w-full py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold", "Demander ce parrain");
         reqBtn.type = "button";
         reqBtn.onclick = async function () {
           var subject = window.prompt("Matière ou besoin d'accompagnement :", (m.specialties && m.specialties[0]) || "Méthodologie & cours");
           if (!subject) return;
-          var ins = await state.sb.from("mentorships").insert({
-            student_id: state.user.id,
-            mentor_id: m.user_id,
-            subject: subject.trim(),
-            status: "pending"
-          });
+          var ins = await state.sb
+            .from("mentorships")
+            .insert({
+              student_id: state.user.id,
+              mentor_id: m.user_id,
+              subject: subject.trim(),
+              status: "pending"
+            })
+            .select()
+            .single();
           if (ins.error) {
             toast(ins.error.message, "error");
             return;
@@ -446,9 +536,32 @@
             type: "mentorship"
           });
           toast("Demande de parrainage envoyée !");
-          loadParrainage();
+          await loadParrainage();
+          await loadConversationsAndContacts();
         };
-        card.appendChild(reqBtn);
+        btnGroup.appendChild(reqBtn);
+
+        var contactRow = el("div", "flex flex-wrap gap-2");
+        var chatBtn = el("button", "flex-1 py-1.5 px-2.5 rounded-lg bg-[#10243B] hover:bg-slate-800 text-white text-[11px] font-semibold", "💬 Message");
+        chatBtn.type = "button";
+        chatBtn.onclick = function () {
+          openOrCreateConversation({
+            targetUserId: m.user_id,
+            title: "Parrainage — " + (prof.full_name || "Parrain"),
+            type: "mentorship"
+          });
+        };
+        contactRow.appendChild(chatBtn);
+
+        var waBtn = createWhatsAppButton(
+          prof.phone,
+          "Bonjour " + (prof.full_name || "") + ", je suis étudiant(e) sur ENO CONNECT et j'aimerais échanger pour un parrainage.",
+          "📱 WhatsApp"
+        );
+        if (waBtn) contactRow.appendChild(waBtn);
+
+        btnGroup.appendChild(contactRow);
+        card.appendChild(btnGroup);
       }
 
       list.appendChild(card);
@@ -466,7 +579,12 @@
     }
 
     state.mentorships.forEach(function (ms) {
-      var card = el("div", "rounded-xl border border-slate-200 p-3 space-y-1.5");
+      var isMentorView = ms.mentor_id === state.user.id;
+      var otherParty = isMentorView ? ms.student : ms.mentor;
+      var otherId = isMentorView ? ms.student_id : ms.mentor_id;
+      var otherName = (otherParty && otherParty.full_name) || (isMentorView ? "Étudiant demandeur" : "Parrain");
+
+      var card = el("div", "rounded-xl border border-slate-200 p-3 space-y-2");
       var top = el("div", "flex items-center justify-between gap-2");
       top.appendChild(el("p", "font-bold text-xs text-[#10243B]", ms.subject));
       var st = statusBadgeInfo(ms.status);
@@ -475,9 +593,14 @@
 
       var parties = "Étudiant : " + ((ms.student && ms.student.full_name) || "—") + " • Parrain : " + ((ms.mentor && ms.mentor.full_name) || "—");
       card.appendChild(el("p", "text-[11px] text-[#64748B]", parties));
+      if (otherParty && otherParty.phone) {
+        card.appendChild(el("p", "text-[11px] font-medium text-[#0D9488]", "Tél / WhatsApp : " + otherParty.phone));
+      }
 
-      if (ms.mentor_id === state.user.id && ms.status === "pending") {
-        var acceptBtn = el("button", "mt-1 px-3 py-1 rounded-lg bg-[#0D9488] text-white text-xs font-semibold", "Accepter le parrainage");
+      var actionBar = el("div", "flex flex-wrap items-center gap-2 pt-1");
+
+      if (isMentorView && ms.status === "pending") {
+        var acceptBtn = el("button", "px-3 py-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-semibold", "✓ Accepter");
         acceptBtn.type = "button";
         acceptBtn.onclick = async function () {
           await state.sb.from("mentorships").update({ status: "active" }).eq("id", ms.id);
@@ -488,11 +611,51 @@
             type: "mentorship"
           });
           toast("Parrainage activé !");
+          await loadParrainage();
+          await openOrCreateConversation({
+            targetUserId: ms.student_id,
+            title: "Parrainage : " + ms.subject,
+            type: "mentorship",
+            mentorshipId: ms.id
+          });
+        };
+        actionBar.appendChild(acceptBtn);
+
+        var declineBtn = el("button", "px-2.5 py-1.5 rounded-lg border border-slate-300 hover:border-red-400 text-slate-700 hover:text-red-700 text-[11px] font-semibold", "Refuser");
+        declineBtn.type = "button";
+        declineBtn.onclick = async function () {
+          await state.sb.from("mentorships").update({ status: "cancelled" }).eq("id", ms.id);
+          toast("Demande refusée.");
           loadParrainage();
         };
-        card.appendChild(acceptBtn);
+        actionBar.appendChild(declineBtn);
       }
 
+      // Bouton direct de messagerie sur le site (disponible pour le parrain ET pour le demandeur)
+      if (otherId && otherId !== state.user.id) {
+        var chatBtn = el("button", "px-2.5 py-1.5 rounded-lg bg-[#10243B] hover:bg-slate-800 text-white text-[11px] font-semibold", "💬 Discuter sur le site");
+        chatBtn.type = "button";
+        chatBtn.onclick = function () {
+          openOrCreateConversation({
+            targetUserId: otherId,
+            title: "Parrainage : " + ms.subject + " (" + otherName + ")",
+            type: "mentorship",
+            mentorshipId: ms.id
+          });
+        };
+        actionBar.appendChild(chatBtn);
+
+        if (otherParty && otherParty.phone) {
+          var waBtn = createWhatsAppButton(
+            otherParty.phone,
+            "Bonjour " + otherName + ", concernant le parrainage ENO CONNECT (« " + ms.subject + " ») :",
+            "📱 WhatsApp"
+          );
+          if (waBtn) actionBar.appendChild(waBtn);
+        }
+      }
+
+      card.appendChild(actionBar);
       list.appendChild(card);
     });
   }
@@ -507,6 +670,13 @@
         .map(function (s) { return s.trim(); })
         .filter(Boolean);
 
+      var phoneVal = qs("mentor-phone") ? qs("mentor-phone").value.trim() : "";
+      if (phoneVal) {
+        await state.sb.from("profiles").update({ phone: phoneVal }).eq("id", state.user.id);
+        state.profile.phone = phoneVal;
+        if (qs("prof-phone")) qs("prof-phone").value = phoneVal;
+      }
+
       var res = await state.sb.from("mentors").upsert({
         user_id: state.user.id,
         specialties: specs,
@@ -516,30 +686,119 @@
       });
       if (res.error) toast(res.error.message, "error");
       else {
-        toast("Fiche parrain enregistrée !");
+        toast("Fiche parrain et numéro WhatsApp enregistrés !");
         loadParrainage();
       }
     });
   }
 
   /* -------------------- Messagerie & Notifications Realtime -------------------- */
+  async function openOrCreateConversation(opts) {
+    var targetId = opts.targetUserId;
+    if (!targetId || !state.sb || !state.user) return;
+
+    await loadConversationsAndContacts();
+
+    var existing = state.conversations.find(function (c) {
+      if (opts.mentorshipId && c.mentorship_id === opts.mentorshipId) return true;
+      if (opts.requestId && c.request_id === opts.requestId) return true;
+      var parts = Array.isArray(c.participant_ids) ? c.participant_ids : [];
+      return parts.indexOf(state.user.id) !== -1 && parts.indexOf(targetId) !== -1 && parts.length === 2;
+    });
+
+    if (existing) {
+      switchWorkspaceTab("messages");
+      await openConversation(existing);
+      return;
+    }
+
+    var ins = await state.sb
+      .from("conversations")
+      .insert({
+        title: opts.title || "Discussion",
+        type: opts.type || "direct",
+        request_id: opts.requestId || null,
+        mentorship_id: opts.mentorshipId || null,
+        participant_ids: [state.user.id, targetId],
+        created_by: state.user.id
+      })
+      .select()
+      .single();
+
+    if (ins.error) {
+      toast(ins.error.message, "error");
+      return;
+    }
+
+    await loadConversationsAndContacts();
+    switchWorkspaceTab("messages");
+    await openConversation(ins.data);
+  }
+
   async function loadConversationsAndContacts() {
     var sb = state.sb;
+    var contactsMap = {};
+
     var contactsRes = await sb
       .from("profiles")
-      .select("id, full_name, role")
+      .select("id, full_name, role, phone")
       .in("role", ["correspondent", "mentor", "admin"])
       .neq("id", state.user.id);
 
+    (contactsRes.data || []).forEach(function (u) {
+      contactsMap[u.id] = u;
+    });
+
+    // Ajouter les étudiants liés via parrainages ou demandes d'aide (pour que le parrain / correspondant puisse leur écrire directement)
+    (state.mentorships || []).forEach(function (ms) {
+      if (ms.student && ms.student_id && ms.student_id !== state.user.id) {
+        contactsMap[ms.student_id] = {
+          id: ms.student_id,
+          full_name: ms.student.full_name || "Étudiant demandeur",
+          role: "student (parrainage)",
+          phone: ms.student.phone || null
+        };
+      }
+      if (ms.mentor && ms.mentor_id && ms.mentor_id !== state.user.id && !contactsMap[ms.mentor_id]) {
+        contactsMap[ms.mentor_id] = {
+          id: ms.mentor_id,
+          full_name: ms.mentor.full_name || "Parrain",
+          role: "mentor",
+          phone: ms.mentor.phone || null
+        };
+      }
+    });
+
+    (state.requests || []).forEach(function (req) {
+      if (req.requester && req.requester_id && req.requester_id !== state.user.id && !contactsMap[req.requester_id]) {
+        contactsMap[req.requester_id] = {
+          id: req.requester_id,
+          full_name: req.requester.full_name || req.requester.email || "Étudiant",
+          role: "student (demande)",
+          phone: req.requester.phone || null
+        };
+      }
+    });
+
+    state.contactsById = contactsMap;
+
     var targetSel = qs("conv-target-user");
-    if (targetSel && contactsRes.data) {
+    if (targetSel) {
       targetSel.innerHTML = "";
-      contactsRes.data.forEach(function (u) {
-        var opt = document.createElement("option");
-        opt.value = u.id;
-        opt.textContent = (u.full_name || "Contact") + " (" + u.role + ")";
-        targetSel.appendChild(opt);
-      });
+      var contactList = Object.keys(contactsMap).map(function (k) { return contactsMap[k]; });
+      if (!contactList.length) {
+        var emptyOpt = document.createElement("option");
+        emptyOpt.value = "";
+        emptyOpt.textContent = "Aucun contact disponible";
+        targetSel.appendChild(emptyOpt);
+      } else {
+        contactList.forEach(function (u) {
+          var opt = document.createElement("option");
+          opt.value = u.id;
+          opt.textContent = (u.full_name || "Contact") + " (" + u.role + ")";
+          targetSel.appendChild(opt);
+        });
+      }
     }
 
     var convRes = await sb.from("conversations").select("*").order("last_message_at", { ascending: false });
@@ -558,7 +817,7 @@
     list.innerHTML = "";
 
     if (!state.conversations.length) {
-      list.appendChild(el("p", "text-xs text-[#64748B]", "Aucune conversation. Choisissez un correspondant ci-dessus pour démarrer."));
+      list.appendChild(el("p", "text-xs text-[#64748B]", "Aucune conversation. Choisissez un interlocuteur ci-dessus ou cliquez sur « Discuter » dans un parrainage / une demande."));
       return;
     }
 
@@ -591,16 +850,32 @@
 
     var thread = qs("messages-thread");
     thread.innerHTML = "";
-    (res.data || []).forEach(function (m) { appendMessageBubble(m); });
+    if (!res.data || !res.data.length) {
+      thread.appendChild(el("p", "text-xs text-center text-[#64748B] py-6", "Aucun message pour le moment. Écrivez le premier message ci-dessous !"));
+    } else {
+      res.data.forEach(function (m) { appendMessageBubble(m); });
+    }
     thread.scrollTop = thread.scrollHeight;
   }
 
   function appendMessageBubble(m) {
     var thread = qs("messages-thread");
     if (!thread) return;
+    if (m.id && thread.querySelector('[data-msg-id="' + m.id + '"]')) {
+      return;
+    }
+    // Supprimer l'éventuel message d'accueil vide
+    var emptyHint = thread.querySelector("p.text-center");
+    if (emptyHint) emptyHint.remove();
+
     var mine = m.sender_id === state.user.id;
     var wrap = el("div", "flex flex-col " + (mine ? "items-end" : "items-start"));
-    var senderName = mine ? "Moi" : ((m.sender && m.sender.full_name) || "Interlocuteur");
+    if (m.id) wrap.setAttribute("data-msg-id", m.id);
+
+    var knownContact = state.contactsById[m.sender_id];
+    var senderName = mine
+      ? "Moi"
+      : ((m.sender && m.sender.full_name) || (knownContact && knownContact.full_name) || "Interlocuteur");
     wrap.appendChild(el("span", "text-[10px] text-[#64748B] mb-0.5 px-1", senderName));
     var bubble = el(
       "div",
@@ -621,23 +896,11 @@
         var targetId = qs("conv-target-user").value;
         if (!targetId) return;
         var targetName = qs("conv-target-user").selectedOptions[0].textContent;
-        var ins = await state.sb
-          .from("conversations")
-          .insert({
-            title: "Échange avec " + targetName,
-            type: "direct",
-            participant_ids: [state.user.id, targetId],
-            created_by: state.user.id
-          })
-          .select()
-          .single();
-
-        if (ins.error) {
-          toast(ins.error.message, "error");
-          return;
-        }
-        await loadConversationsAndContacts();
-        openConversation(ins.data);
+        await openOrCreateConversation({
+          targetUserId: targetId,
+          title: "Échange avec " + targetName,
+          type: "direct"
+        });
       });
     }
 
@@ -651,12 +914,24 @@
         if (!content) return;
         input.value = "";
 
-        var ins = await state.sb.from("messages").insert({
-          conversation_id: state.activeConversationId,
-          sender_id: state.user.id,
-          content: content
-        });
-        if (ins.error) toast(ins.error.message, "error");
+        var ins = await state.sb
+          .from("messages")
+          .insert({
+            conversation_id: state.activeConversationId,
+            sender_id: state.user.id,
+            content: content
+          })
+          .select("*, sender:profiles(full_name)")
+          .single();
+
+        if (ins.error) {
+          toast(ins.error.message, "error");
+          input.value = content;
+          return;
+        }
+        if (ins.data) {
+          appendMessageBubble(ins.data);
+        }
       });
     }
   }
@@ -708,9 +983,27 @@
         { event: "INSERT", schema: "public", table: "messages" },
         function (payload) {
           var m = payload.new;
-          if (m && m.conversation_id === state.activeConversationId) {
+          if (!m) return;
+          if (m.conversation_id === state.activeConversationId) {
             appendMessageBubble(m);
+          } else if (m.sender_id !== state.user.id) {
+            loadConversationsAndContacts();
+            toast("Nouveau message reçu !");
           }
+        }
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "conversations" },
+        function () {
+          loadConversationsAndContacts();
+        }
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "mentorships" },
+        function () {
+          loadParrainage();
         }
       )
       .on(
@@ -921,6 +1214,7 @@
         var username = qs("staff-username").value.trim().toLowerCase().replace(/\s+/g, ".");
         var role = qs("staff-role").value;
         var email = qs("staff-email").value.trim().toLowerCase();
+        var phone = qs("staff-phone") ? qs("staff-phone").value.trim() : "";
         var password = qs("staff-password").value;
         var bio = qs("staff-bio").value.trim();
 
@@ -943,7 +1237,7 @@
         // 1. Tenter l'Edge Function si déployée (confirme l'email immédiatement côté serveur)
         try {
           var edgeRes = await state.sb.functions.invoke("admin-create-user", {
-            body: { email: email, password: password, full_name: fullName, username: username, role: role, bio: bio }
+            body: { email: email, password: password, full_name: fullName, username: username, role: role, bio: bio, phone: phone }
           });
           if (!edgeRes.error && edgeRes.data && edgeRes.data.profile) {
             createdViaEdge = true;
@@ -959,7 +1253,7 @@
           var signRes = await tempClient.auth.signUp({
             email: email,
             password: password,
-            options: { data: { full_name: fullName, username: username } }
+            options: { data: { full_name: fullName, username: username, phone: phone || null } }
           });
 
           if (signRes.error) {
@@ -971,13 +1265,14 @@
                 p_full_name: fullName,
                 p_username: username,
                 p_role: role,
-                p_bio: bio || null
+                p_bio: bio || null,
+                p_phone: phone || null
               });
               if (promRes.error) throw promRes.error;
               promotedExisting = true;
               if (promRes.data && promRes.data.username) finalUsername = promRes.data.username;
             } else if (errMsg.toLowerCase().indexOf("database error saving new user") !== -1) {
-              throw new Error("Erreur trigger SQL Supabase (Database error saving new user). Exécutez le script supabase/03_fix_new_user_trigger.sql dans votre SQL Editor Supabase puis réessayez.");
+              throw new Error("Erreur trigger SQL Supabase (Database error saving new user). Exécutez le script supabase/04_messaging_and_whatsapp.sql dans votre SQL Editor Supabase puis réessayez.");
             } else {
               throw signRes.error;
             }
@@ -992,7 +1287,8 @@
               p_username: username,
               p_role: role,
               p_bio: bio || null,
-              p_specialties: bio ? [bio] : []
+              p_specialties: bio ? [bio] : [],
+              p_phone: phone || null
             });
             if (rpcRes.error) throw rpcRes.error;
             if (rpcRes.data && rpcRes.data.username) finalUsername = rpcRes.data.username;
