@@ -84,7 +84,87 @@ LEFT JOIN public.profiles p ON p.id = u.id
 WHERE p.id IS NULL
 ON CONFLICT (id) DO NOTHING;
 
--- 3. RPC Super Admin pour promouvoir un compte déjà inscrit par son email
+-- 3. Sécuriser admin_provision_staff_profile contre tout conflit de username/email
+CREATE OR REPLACE FUNCTION public.admin_provision_staff_profile(
+  p_user_id uuid,
+  p_email text,
+  p_full_name text,
+  p_username text,
+  p_role text,
+  p_bio text DEFAULT NULL,
+  p_specialties text[] DEFAULT '{}'::text[]
+)
+RETURNS public.profiles
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_profile public.profiles;
+  v_email text;
+  v_username text;
+BEGIN
+  IF NOT public.is_super_admin() THEN
+    RAISE EXCEPTION 'Action réservée au Super Administrateur.';
+  END IF;
+
+  IF p_role NOT IN ('student', 'correspondent', 'mentor', 'admin') THEN
+    RAISE EXCEPTION 'Rôle invalide : %', p_role;
+  END IF;
+
+  v_email := lower(trim(p_email));
+  v_username := nullif(lower(trim(coalesce(p_username, ''))), '');
+
+  IF v_username IS NOT NULL AND EXISTS (
+    SELECT 1 FROM public.profiles WHERE lower(username) = v_username AND id <> p_user_id
+  ) THEN
+    v_username := v_username || '_' || substr(replace(p_user_id::text, '-', ''), 1, 4);
+  END IF;
+
+  DELETE FROM public.profiles WHERE lower(email) = v_email AND id <> p_user_id;
+
+  INSERT INTO public.profiles (id, email, username, full_name, role, bio, is_active)
+  VALUES (
+    p_user_id,
+    v_email,
+    v_username,
+    trim(p_full_name),
+    p_role,
+    p_bio,
+    true
+  )
+  ON CONFLICT (id) DO UPDATE
+    SET email = EXCLUDED.email,
+        username = COALESCE(EXCLUDED.username, public.profiles.username),
+        full_name = EXCLUDED.full_name,
+        role = EXCLUDED.role,
+        bio = COALESCE(EXCLUDED.bio, public.profiles.bio),
+        is_active = true
+  RETURNING * INTO v_profile;
+
+  IF p_role = 'mentor' THEN
+    INSERT INTO public.mentors (user_id, specialties, bio, is_verified)
+    VALUES (p_user_id, COALESCE(p_specialties, '{}'::text[]), p_bio, true)
+    ON CONFLICT (user_id) DO UPDATE
+      SET specialties = EXCLUDED.specialties,
+          bio = COALESCE(EXCLUDED.bio, public.mentors.bio),
+          is_verified = true;
+  END IF;
+
+  INSERT INTO public.activity_logs (actor_id, action, entity_type, entity_id, metadata)
+  VALUES (
+    auth.uid(),
+    'admin_provision_staff',
+    'profiles',
+    p_user_id::text,
+    jsonb_build_object('role', p_role, 'username', v_username, 'email', v_email)
+  );
+
+  RETURN v_profile;
+END;
+$$;
+
+-- 4. RPC Super Admin pour promouvoir un compte déjà inscrit par son email
 CREATE OR REPLACE FUNCTION public.admin_promote_by_email(
   p_email text,
   p_full_name text,

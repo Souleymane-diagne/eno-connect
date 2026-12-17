@@ -924,16 +924,21 @@
         var password = qs("staff-password").value;
         var bio = qs("staff-bio").value.trim();
 
-        // Vérifier d'abord si l'identifiant est déjà utilisé par un autre email
+        // Vérifier directement dans profiles si l'identifiant est déjà utilisé par un autre email
         if (username) {
-          var existingByUser = await state.sb.rpc("resolve_login_email", { p_identifier: username });
-          if (existingByUser.data && existingByUser.data.toLowerCase() !== email) {
-            throw new Error("L'identifiant « " + username + " » est déjà pris par un autre compte. Choisissez un autre identifiant.");
+          var existingProf = await state.sb
+            .from("profiles")
+            .select("id, email, full_name, username")
+            .ilike("username", username)
+            .maybeSingle();
+          if (existingProf.data && String(existingProf.data.email || "").toLowerCase() !== email) {
+            throw new Error("L'identifiant @" + username + " est déjà utilisé par " + (existingProf.data.full_name || existingProf.data.email || "un autre compte") + ". Choisissez un autre identifiant.");
           }
         }
 
         var createdViaEdge = false;
         var promotedExisting = false;
+        var finalUsername = username;
 
         // 1. Tenter l'Edge Function si déployée (confirme l'email immédiatement côté serveur)
         try {
@@ -942,6 +947,7 @@
           });
           if (!edgeRes.error && edgeRes.data && edgeRes.data.profile) {
             createdViaEdge = true;
+            finalUsername = edgeRes.data.profile.username || username;
           }
         } catch (edgeErr) {
           // Fallback ci-dessous si Edge Function non déployée
@@ -969,6 +975,7 @@
               });
               if (promRes.error) throw promRes.error;
               promotedExisting = true;
+              if (promRes.data && promRes.data.username) finalUsername = promRes.data.username;
             } else if (errMsg.toLowerCase().indexOf("database error saving new user") !== -1) {
               throw new Error("Erreur trigger SQL Supabase (Database error saving new user). Exécutez le script supabase/03_fix_new_user_trigger.sql dans votre SQL Editor Supabase puis réessayez.");
             } else {
@@ -988,6 +995,7 @@
               p_specialties: bio ? [bio] : []
             });
             if (rpcRes.error) throw rpcRes.error;
+            if (rpcRes.data && rpcRes.data.username) finalUsername = rpcRes.data.username;
           }
         }
 
@@ -995,7 +1003,7 @@
           "Plateforme : " + window.location.origin + "/connexion.html\n" +
           "Nom : " + fullName + "\n" +
           "Rôle : " + role + "\n" +
-          "Identifiant : " + username + "\n" +
+          "Identifiant : " + finalUsername + "\n" +
           "Email : " + email + "\n" +
           (promotedExisting ? "(Compte existant promu — le mot de passe précédent est conservé.)" : "Mot de passe : " + password);
 

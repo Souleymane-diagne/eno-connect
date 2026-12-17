@@ -393,6 +393,8 @@ SET search_path = public
 AS $$
 DECLARE
   v_profile public.profiles;
+  v_email text;
+  v_username text;
 BEGIN
   IF NOT public.is_super_admin() THEN
     RAISE EXCEPTION 'Action réservée au Super Administrateur.';
@@ -402,11 +404,24 @@ BEGIN
     RAISE EXCEPTION 'Rôle invalide : %', p_role;
   END IF;
 
+  v_email := lower(trim(p_email));
+  v_username := nullif(lower(trim(coalesce(p_username, ''))), '');
+
+  -- Éviter tout conflit unique sur username si déjà pris par un autre compte
+  IF v_username IS NOT NULL AND EXISTS (
+    SELECT 1 FROM public.profiles WHERE lower(username) = v_username AND id <> p_user_id
+  ) THEN
+    v_username := v_username || '_' || substr(replace(p_user_id::text, '-', ''), 1, 4);
+  END IF;
+
+  -- Nettoyer un éventuel profil orphelin sur le même email
+  DELETE FROM public.profiles WHERE lower(email) = v_email AND id <> p_user_id;
+
   INSERT INTO public.profiles (id, email, username, full_name, role, bio, is_active)
   VALUES (
     p_user_id,
-    lower(trim(p_email)),
-    nullif(lower(trim(p_username)), ''),
+    v_email,
+    v_username,
     trim(p_full_name),
     p_role,
     p_bio,
