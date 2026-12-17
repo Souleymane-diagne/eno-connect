@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243B">
+  <title>Hors ligne — ENO CONNECT</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F1F5F9] text-[#172033] min-h-screen flex items-center justify-center p-4">
+  <main class="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm space-y-4">
+    <img src="/assets/img/logo-eno-connect.png" alt="ENO CONNECT" class="h-12 w-auto mx-auto">
+    <h1 class="text-xl font-extrabold text-[#10243B]">Connexion Internet indisponible</h1>
+    <p class="text-sm text-[#64748B]">
+      Vous êtes actuellement hors ligne. Les pages déjà visitées et les photos en cache restent accessibles ; reconnectez-vous pour utiliser la messagerie et Supabase.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+      <button type="button" onclick="window.location.reload()" class="px-4 py-2.5 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0F766E]">
+        Réessayer
+      </button>
+      <a href="/decouvrir-eno.html" class="px-4 py-2.5 rounded-xl bg-[#10243B] text-white text-sm font-semibold hover:bg-slate-800">
+        Découvrir l'ENO
+      </a>
+    </div>
+  </main>
+</body>
+</html>

@@ -101,7 +101,12 @@
           var email = await resolveIdentifierToEmail(sb, identifier);
 
           var res = await sb.auth.signInWithPassword({ email: email, password: password });
-          if (res.error) throw res.error;
+          if (res.error) {
+            if (String(res.error.message || "").toLowerCase().indexOf("email not confirmed") !== -1) {
+              throw new Error("Ce compte attend encore la confirmation e-mail côté Supabase. Décochez « Confirm email » dans Supabase (Authentication → Providers → Email) et confirmez les comptes existants via SQL.");
+            }
+            throw res.error;
+          }
 
           await window.EnoSupabase.logActivity("user_login", "auth", res.data.user.id, {});
           window.location.href = "espace.html";
@@ -162,7 +167,6 @@
             email: email,
             password: password,
             options: {
-              emailRedirectTo: window.location.origin + "/espace.html",
               data: {
                 full_name: fullName,
                 username: username || null,
@@ -173,12 +177,30 @@
             }
           });
 
-          if (signRes.error) throw signRes.error;
+          if (signRes.error) {
+            var rawMsg = String(signRes.error.message || "").toLowerCase();
+            if (rawMsg.indexOf("rate limit") !== -1 || rawMsg.indexOf("email") !== -1 && rawMsg.indexOf("limit") !== -1) {
+              throw new Error("Quota d'envoi d'e-mails Supabase atteint. Désactivez « Confirm email » dans Supabase (Authentication → Providers → Email) pour activer la connexion directe sans e-mail.");
+            }
+            throw signRes.error;
+          }
 
-          // Si session active immédiatement (mailer_autoconfirm=true), enregistrer le consentement
-          if (signRes.data && signRes.data.session && signRes.data.user) {
+          var activeSession = signRes.data && signRes.data.session;
+          var createdUser = signRes.data && signRes.data.user;
+
+          // Si la session n'est pas renvoyée directement, tenter une connexion immédiate
+          if (!activeSession && createdUser) {
+            var immediateLogin = await sb.auth.signInWithPassword({ email: email, password: password });
+            if (immediateLogin.data && immediateLogin.data.session) {
+              activeSession = immediateLogin.data.session;
+              createdUser = immediateLogin.data.user;
+            }
+          }
+
+          // Connexion directe sans vérification email (lorsque Confirm email est désactivé sur Supabase)
+          if (activeSession && createdUser) {
             await sb.from("consent_records").insert({
-              user_id: signRes.data.user.id,
+              user_id: createdUser.id,
               consent_type: "privacy_and_support_processing",
               version: "1.0",
               accepted: true,
@@ -189,10 +211,9 @@
           }
 
           showAlert(
-            "Compte créé avec succès ! Un lien de confirmation vient d'être envoyé à " + email + ". Vérifiez votre boîte mail avant de vous connecter.",
-            "success"
+            "Compte créé, mais Supabase demande encore la confirmation par e-mail. Dans votre tableau Supabase (Authentication → Providers → Email), décochez « Confirm email » pour permettre la connexion directe sans quota d'e-mails.",
+            "warning"
           );
-          signupForm.reset();
         } catch (err) {
           showAlert((err && err.message) || "Impossible de créer le compte.", "error");
         } finally {

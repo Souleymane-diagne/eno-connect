@@ -26,14 +26,21 @@ Ce guide explique comment exécuter les scripts SQL sur votre projet Supabase ex
 
 ---
 
-## Étape 3 — Configurer les URL de redirection Supabase Auth
+## Étape 3 — Désactiver la confirmation d'e-mail (Connexion directe sans quota SMTP)
 
-1. Dans Supabase Dashboard, allez dans **Authentication** → **URL Configuration**.
-2. Réglez :
+Par défaut, Supabase limite l'envoi d'e-mails de confirmation (quota très faible sur le plan gratuit). Pour permettre aux étudiants et aux correspondants de se connecter **directement** juste après l'inscription (sans e-mail de confirmation) :
+
+1. Dans Supabase Dashboard, allez dans **Authentication** → **Sign In / Providers** → **Email**.
+2. **Décochez** (désactivez) l'option **Confirm email** puis cliquez sur **Save**.
+3. Si des comptes avaient déjà été créés avant cette modification et restaient bloqués en attente de confirmation, exécutez dans **SQL Editor** :
+   ```sql
+   UPDATE auth.users
+   SET email_confirmed_at = COALESCE(email_confirmed_at, now())
+   WHERE email_confirmed_at IS NULL;
+   ```
+4. Dans **Authentication** → **URL Configuration**, réglez :
    - **Site URL** : `https://eno-connect-km.web.app`
-   - **Redirect URLs** : ajoutez :
-     - `https://eno-connect-km.web.app/**`
-     - `http://localhost:8080/**` (pour vos tests locaux)
+   - **Redirect URLs** : ajoutez `https://eno-connect-km.web.app/**` et `http://localhost:8080/**`.
 
 ---
 

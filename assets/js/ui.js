@@ -1,9 +1,11 @@
 /**
  * Utilitaires UI globaux : animations au défilement, compteurs animés,
- * menu mobile, toasts et état de connexion dans la barre de navigation.
+ * menu mobile, toasts, état Auth dans la navbar et installation PWA.
  */
 (function () {
   "use strict";
+
+  var deferredInstallPrompt = null;
 
   function initMobileNav() {
     var btn = document.getElementById("mobile-menu-btn");
@@ -150,11 +152,92 @@
     }
   }
 
+  /* -------------------- PWA : Service Worker & Bannière d'installation -------------------- */
+  function showInstallBanner(isIos) {
+    if (sessionStorage.getItem("eno_pwa_dismissed") === "1") return;
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
+    if (document.getElementById("eno-pwa-banner")) return;
+
+    var banner = document.createElement("div");
+    banner.id = "eno-pwa-banner";
+    banner.className = "fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 bg-white border border-slate-200 rounded-2xl shadow-2xl p-4 flex items-center gap-3 page-enter";
+
+    var icon = document.createElement("img");
+    icon.src = "/assets/img/icon-192.png";
+    icon.alt = "Icône ENO CONNECT";
+    icon.className = "w-11 h-11 rounded-xl border border-slate-200 shrink-0";
+    banner.appendChild(icon);
+
+    var textWrap = document.createElement("div");
+    textWrap.className = "flex-1 min-w-0";
+    var title = document.createElement("p");
+    title.className = "text-xs font-extrabold text-[#10243B]";
+    title.textContent = "Installer l'application ENO CONNECT";
+    var sub = document.createElement("p");
+    sub.className = "text-[11px] text-[#64748B] leading-snug";
+    sub.textContent = isIos
+      ? "Sur iPhone/iPad : touchez Partager puis « Sur l'écran d'accueil »."
+      : "Accès direct depuis votre écran d'accueil, même sur connexion faible.";
+    textWrap.appendChild(title);
+    textWrap.appendChild(sub);
+    banner.appendChild(textWrap);
+
+    if (!isIos && deferredInstallPrompt) {
+      var installBtn = document.createElement("button");
+      installBtn.type = "button";
+      installBtn.className = "shrink-0 px-3 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold";
+      installBtn.textContent = "Installer";
+      installBtn.onclick = async function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        banner.remove();
+      };
+      banner.appendChild(installBtn);
+    }
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "shrink-0 p-1 text-slate-400 hover:text-slate-700 text-xs font-bold";
+    closeBtn.setAttribute("aria-label", "Fermer la suggestion d'installation");
+    closeBtn.textContent = "✕";
+    closeBtn.onclick = function () {
+      sessionStorage.setItem("eno_pwa_dismissed", "1");
+      banner.remove();
+    };
+    banner.appendChild(closeBtn);
+
+    document.body.appendChild(banner);
+  }
+
+  function initPWA() {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      showInstallBanner(false);
+    });
+
+    var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+    if (isIos) {
+      setTimeout(function () {
+        showInstallBanner(true);
+      }, 2500);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initMobileNav();
     initScrollReveal();
     initAnimatedCounters();
     syncNavbarAuthState();
+    initPWA();
   });
 
   window.EnoUI = {

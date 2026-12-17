@@ -27,6 +27,15 @@
             "value": "public, max-age=604800"
           }
         ]
+      },
+      {
+        "source": "/@(service-worker.js|manifest.webmanifest)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
       }
     ]
   }
