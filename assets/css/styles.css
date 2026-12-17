@@ -1,4 +1,4 @@
-/* Design System & Animations légères — ENO CONNECT (EdTech Startup Style) */
+/* Design System & Animations Premium — ENO CONNECT */
 :root {
   --eno-navy: #10243B;
   --eno-teal: #0D9488;
@@ -20,47 +20,73 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Anneau de focus accessible */
 :focus-visible {
   outline: 3px solid var(--eno-teal);
   outline-offset: 2px;
 }
 
-/* Grille subtile style Linear / Vercel */
+/* Grille architecturale subtile */
 .eno-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 38px 38px;
 }
 
-/* Cartes interactives légères */
+/* Lueur d'ambiance discrète dans le Hero */
+@keyframes enoAmbientFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
+  50% { transform: translate3d(12px, -14px, 0) scale(1.06); opacity: 0.65; }
+}
+
+.eno-ambient-orb {
+  animation: enoAmbientFloat 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes enoFloatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.eno-float-card {
+  animation: enoFloatCard 5.5s ease-in-out infinite;
+}
+
+/* Cartes interactives premium */
 .eno-card {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.22s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
 }
 
 .eno-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px -14px rgba(16, 36, 59, 0.14);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px -18px rgba(16, 36, 59, 0.18), 0 4px 12px -4px rgba(13, 148, 136, 0.12);
 }
 
-/* Boutons travaillés */
+/* Boutons raffinés avec effet de profondeur */
 .eno-btn {
-  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease,
+              box-shadow 0.18s ease,
+              border-color 0.18s ease;
+}
+
+.eno-btn:hover {
+  transform: translateY(-1px);
 }
 
 .eno-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.98) translateY(0);
 }
 
-/* 1 & 2. Apparition progressive au défilement (fade-in + slide-up) */
+/* Apparition progressive au défilement */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(22px);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll.is-visible {
@@ -68,11 +94,14 @@ body {
   transform: translateY(0);
 }
 
-/* 3. Transition douce d'entrée de page */
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+
 @keyframes enoPageFade {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -81,10 +110,10 @@ body {
 }
 
 .page-enter {
-  animation: enoPageFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: enoPageFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* 7. Skeleton loaders */
+/* Skeleton loaders */
 @keyframes enoShimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -97,35 +126,30 @@ body {
   border-radius: 0.75rem;
 }
 
-/* 8. Micro-interaction notification pulse */
+/* Badge notifications */
 @keyframes enoBadgePop {
-  0% { transform: scale(0.8); }
-  60% { transform: scale(1.15); }
+  0% { transform: scale(0.78); }
+  60% { transform: scale(1.18); }
   100% { transform: scale(1); }
 }
 
 .badge-pop {
-  animation: enoBadgePop 0.32s ease;
+  animation: enoBadgePop 0.35s ease;
 }
 
-/* 9. Menu mobile fluide */
-.mobile-nav-panel {
-  transition: max-height 0.28s ease, opacity 0.22s ease;
-}
-
-/* 10. Animation des modales */
+/* Modales & onglets */
 .modal-backdrop[hidden] {
   display: none;
 }
 
 .modal-backdrop:not([hidden]) .modal-panel {
-  animation: enoModalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: enoModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes enoModalIn {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: scale(0.95) translateY(10px);
   }
   to {
     opacity: 1;
@@ -133,17 +157,73 @@ body {
   }
 }
 
-/* 11. Barre de progression animée */
 .progress-bar-fill {
   transition: width 0.25s ease;
 }
 
-/* 12. Transition panneaux tableau de bord */
 .tab-panel {
-  animation: enoPageFade 0.24s ease both;
+  animation: enoPageFade 0.26s ease both;
 }
 
-/* Conteneur carte Leaflet */
+/* ============================================================================
+   SCÈNE IMMERSIVE PHOTOGRAPHIQUE (Perspective & Profondeur sans fausse 3D)
+   ============================================================================ */
+.immersion-stage {
+  perspective: 1150px;
+  transform-style: preserve-3d;
+}
+
+.immersion-viewport {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+@keyframes enoKenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-1.4%, -1%, 0px);
+  }
+  100% {
+    transform: scale(1.04) translate3d(1.2%, 0.6%, 0px);
+  }
+}
+
+.immersion-active .immersion-img {
+  animation: enoKenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.immersion-img {
+  transition: opacity 0.32s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.immersion-vignette {
+  background: radial-gradient(circle at center, transparent 58%, rgba(10, 22, 38, 0.42) 100%);
+  pointer-events: none;
+}
+
+/* Hotspots interactifs pulsants */
+@keyframes enoHotspotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.65); }
+  70% { box-shadow: 0 0 0 12px rgba(13, 148, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+
+.eno-hotspot {
+  animation: enoHotspotPulse 2.2s infinite;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.eno-hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.14);
+}
+
+/* Carte Leaflet */
 #eno-map {
   min-height: 320px;
   z-index: 1;
@@ -164,24 +244,28 @@ body {
   border-radius: 9999px;
 }
 
-/* Accessibilité : respecter prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .eno-card,
   .eno-btn,
+  .eno-ambient-orb,
+  .eno-float-card,
   .reveal-on-scroll,
   .page-enter,
   .modal-backdrop:not([hidden]) .modal-panel,
   .tab-panel,
-  .progress-bar-fill {
+  .progress-bar-fill,
+  .immersion-active .immersion-img,
+  .immersion-viewport,
+  .eno-hotspot {
     transition: none !important;
     animation: none !important;
+    transform: none !important;
   }
   .reveal-on-scroll {
     opacity: 1 !important;
-    transform: none !important;
   }
   .skeleton {
     animation: none !important;

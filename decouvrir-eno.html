@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Découvrir l'ENO — Keur Massar | ENO CONNECT</title>
-  <meta name="description" content="Localisation, itinéraire, visite photographique guidée, plan provisoire et recherche de bureaux ou salles de l'ENO de Keur Massar.">
+  <meta name="description" content="Localisation, itinéraire, visite photographique immersive, plan provisoire et recherche de bureaux ou salles de l'ENO de Keur Massar.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -32,9 +36,8 @@
   <!-- Header -->
   <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-[#10243B] text-lg tracking-tight">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#10243B] text-white text-xs font-extrabold">EC</span>
-        <span>ENO <span class="text-[#0D9488]">CONNECT</span></span>
+      <a href="index.html" class="flex items-center shrink-0" aria-label="ENO CONNECT Accueil">
+        <img src="assets/img/logo-eno-connect.png" alt="ENO CONNECT" class="h-10 sm:h-11 w-auto object-contain">
       </a>
 
       <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-[#10243B] hover:bg-slate-100" aria-controls="mobile-nav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
@@ -190,54 +193,84 @@
       </div>
     </section>
 
-    <!-- 2. VISITE PHOTOGRAPHIQUE GUIDÉE -->
-    <section id="visite" aria-labelledby="title-visite" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+    <!-- 2. VISITE PHOTOGRAPHIQUE IMMERSIVE GUIDÉE -->
+    <section id="visite" aria-labelledby="title-visite" class="reveal-on-scroll bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Étape 2 • Découvrir les espaces</span>
-          <h2 id="title-visite" class="text-2xl font-extrabold text-[#10243B] mt-1">Visite photographique guidée</h2>
+          <h2 id="title-visite" class="text-2xl font-extrabold text-[#10243B] mt-1">Visite photographique immersive</h2>
         </div>
-        <span class="text-xs font-medium text-slate-600 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full">
-          Parcours photo guidé (pas de 3D simulée)
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggle-immersion-btn" type="button" aria-pressed="true" class="eno-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-teal-50 text-[#0D9488] border border-teal-200">
+            <span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>
+            <span>Effet immersion : ON</span>
+          </button>
+          <button id="toggle-autoplay-btn" type="button" aria-pressed="false" class="eno-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-[#10243B] border border-slate-200 hover:border-[#0D9488]">
+            ▶ Lecture guidée
+          </button>
+          <button id="toggle-fullscreen-btn" type="button" class="eno-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-[#10243B] border border-slate-200 hover:border-[#0D9488]">
+            ⛶ Plein écran
+          </button>
+        </div>
       </div>
 
       <p class="text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
-        Découvrez l'ENO étape par étape à travers des photos réelles. Une future visite 360° interactive (Marzipano) pourra être ajoutée ultérieurement après capture de panoramas 360° sur place.
+        Explorez les lieux pas à pas avec effet de profondeur interactif (déplacez votre curseur sur la photo) et points d'intérêt cliquables. Il ne s'agit pas d'un modèle 3D libre ; une vraie visite 360° (Marzipano) nécessitera la capture de panoramas 360° sur place.
       </p>
 
-      <!-- Visionneuse principale -->
+      <!-- Visionneuse immersive -->
       <div class="grid lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-8 space-y-3">
-          <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200">
-            <img
-              id="tour-main-img"
-              src="assets/media/photos/eno-01.jpg"
-              alt="Façade extérieure blanche de l'ENO de Keur Massar"
-              class="w-full h-72 sm:h-[430px] object-contain bg-[#0b1726]"
-              decoding="async"
-            >
-            <div class="absolute top-3 left-3 flex flex-wrap gap-2">
-              <span id="tour-step-badge" class="bg-[#10243B]/90 text-white text-xs font-bold px-3 py-1.5 rounded-full backdrop-blur">
-                Étape 1 / 16
-              </span>
-              <span id="tour-status-badge" class="bg-teal-600/95 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
-                Confirmé visuellement
-              </span>
+          <div id="immersion-stage" class="immersion-stage">
+            <div id="immersion-viewport" class="immersion-viewport immersion-active rounded-2xl bg-[#081321] border border-slate-200 shadow-lg">
+              <img
+                id="tour-main-img"
+                src="assets/media/photos/eno-01.jpg"
+                alt="Façade extérieure blanche de l'ENO de Keur Massar"
+                class="immersion-img w-full h-72 sm:h-[440px] object-cover bg-[#0b1726]"
+                decoding="async"
+              >
+              <div class="immersion-vignette absolute inset-0"></div>
+
+              <!-- Hotspots interactifs -->
+              <div id="tour-hotspots-layer" class="absolute inset-0 z-10 pointer-events-none"></div>
+
+              <!-- Info bulle hotspot actif -->
+              <div id="hotspot-popover" class="hidden absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm z-20 bg-[#10243B]/95 backdrop-blur text-white rounded-xl p-3 border border-white/15 shadow-xl text-xs space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p id="hotspot-popover-title" class="font-bold text-teal-300"></p>
+                  <button id="hotspot-popover-close" type="button" class="text-white/75 hover:text-white font-bold" aria-label="Fermer l'info">✕</button>
+                </div>
+                <p id="hotspot-popover-desc" class="text-slate-200 leading-relaxed"></p>
+              </div>
+
+              <div class="absolute top-3 left-3 z-20 flex flex-wrap gap-2">
+                <span id="tour-step-badge" class="bg-[#10243B]/90 text-white text-xs font-bold px-3 py-1.5 rounded-full backdrop-blur border border-white/10">
+                  Étape 1 / 16
+                </span>
+                <span id="tour-status-badge" class="bg-teal-600/95 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                  Confirmé visuellement
+                </span>
+              </div>
+
+              <!-- Barre de progression lecture guidée -->
+              <div id="tour-autoplay-progress-wrap" class="hidden absolute bottom-0 inset-x-0 h-1 bg-white/15 z-20">
+                <div id="tour-autoplay-progress" class="h-1 bg-[#0D9488] transition-all duration-100" style="width: 0%"></div>
+              </div>
             </div>
           </div>
 
           <!-- Contrôles Précédent / Suivant -->
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <button id="tour-prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-[#10243B]">
+              <button id="tour-prev-btn" type="button" class="eno-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-[#10243B]">
                 ← Précédent
               </button>
-              <button id="tour-next-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold">
+              <button id="tour-next-btn" type="button" class="eno-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold shadow-sm">
                 Suivant →
               </button>
             </div>
-            <p class="text-xs text-slate-500">Astuce clavier : utilisez les flèches ← et →</p>
+            <p class="text-xs text-slate-500">Astuce : déplacez la souris sur la photo ou utilisez ← / →</p>
           </div>
         </div>
 
@@ -376,9 +409,11 @@
 
   <footer class="bg-[#10243B] text-slate-300 text-xs sm:text-sm py-8 px-4">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <p class="font-semibold text-white">ENO CONNECT — Rubrique « Découvrir l'ENO » (Keur Massar)</p>
-        <p>Initiative étudiante indépendante • Dernière vérification : 17 décembre 2026.</p>
+      <div class="space-y-2">
+        <div class="inline-block bg-white rounded-xl px-3 py-1">
+          <img src="assets/img/logo-eno-connect.png" alt="Logo ENO CONNECT" class="h-9 w-auto object-contain">
+        </div>
+        <p>Initiative étudiante indépendante à l'ENO de Keur Massar • Dernière vérification : 17 décembre 2026.</p>
       </div>
       <div class="flex flex-wrap gap-4">
         <a href="index.html" class="text-teal-300 hover:underline">Accueil</a>

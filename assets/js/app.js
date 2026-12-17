@@ -210,7 +210,97 @@
     });
   }
 
-  /* -------------------- Visite photographique guidée -------------------- */
+  /* -------------------- Visite photographique immersive guidée -------------------- */
+  var TOUR_HOTSPOTS = {
+    "step-01": [
+      { x: 42, y: 38, label: "Façade & verrière centrale", detail: "Bâtiment blanc à plusieurs niveaux identifiable par sa grande verrière vitrée." },
+      { x: 76, y: 66, label: "Clôture & poste d'accès", detail: "Entrée extérieure clôturée donnant accès à la cour de l'ENO." }
+    ],
+    "step-02": [
+      { x: 44, y: 42, label: "Panneau « Entrée »", detail: "Doubles portes vitrées marquées « Entrée » avec rampes latérales." }
+    ],
+    "step-03": [
+      { x: 44, y: 40, label: "BIENVENUE – Information & Orientation", detail: "Comptoir principal pour accueillir et orienter les nouveaux étudiants." },
+      { x: 18, y: 74, label: "Bancs d'attente", detail: "Assises en bois disponibles dans le hall d'accueil." }
+    ],
+    "step-04": [
+      { x: 45, y: 76, label: "Sièges d'attente", detail: "Banquettes métalliques alignées le long du mur." }
+    ],
+    "step-05": [
+      { x: 52, y: 24, label: "Panneau Assistante Administrative", detail: "Signalétique officielle au-dessus de la porte (plaque nominative masquée)." }
+    ],
+    "step-06": [
+      { x: 30, y: 22, label: "Panneau Bureau Administrateur", detail: "Signalétique « BUREAU ADMINISTRATEUR » au-dessus de la porte." }
+    ],
+    "step-07": [
+      { x: 46, y: 34, label: "Responsable Pédagogique", detail: "Bureau dédié au suivi pédagogique (plaque nominative floutée)." }
+    ],
+    "step-09": [
+      { x: 50, y: 58, label: "Escalier entre niveaux", detail: "Escalier intérieur carrelé avec rampe ; nombre exact d'étages à confirmer." }
+    ],
+    "step-10": [
+      { x: 36, y: 36, label: "Panneau Amphithéâtre", detail: "Entrée de l'Amphithéâtre reconnaissable à la guirlande « Bienvenue » et son estrade." }
+    ],
+    "step-11": [
+      { x: 52, y: 60, label: "Tables & équipement de projection", detail: "Grande salle de cours équipée pour les séances en présentiel." }
+    ],
+    "step-12": [
+      { x: 42, y: 24, label: "Panneau OPEN SPEACE B", detail: "Accès vitré vers des postes informatiques (conditions d'accès à confirmer)." }
+    ],
+    "step-13": [
+      { x: 46, y: 12, label: "Salle de Vidéo Conférence", detail: "Double porte vitrée donnant sur une grande table de réunion en U." }
+    ],
+    "step-14": [
+      { x: 52, y: 68, label: "Espace Cafétéria", detail: "Tables rondes et chaises blanches dans une pièce vitrée très lumineuse." }
+    ],
+    "step-15": [
+      { x: 40, y: 34, label: "Panneau TOILETTES", detail: "Sanitaires identifiés au-dessus de la porte." }
+    ]
+  };
+
+  var immersionState = {
+    enabled: true,
+    autoplayTimer: null,
+    autoplayElapsed: 0
+  };
+
+  function closeHotspotPopover() {
+    var pop = qs("hotspot-popover");
+    if (pop) pop.classList.add("hidden");
+  }
+
+  function renderTourHotspots(stepId) {
+    var layer = qs("tour-hotspots-layer");
+    closeHotspotPopover();
+    if (!layer) return;
+    layer.innerHTML = "";
+
+    var spots = TOUR_HOTSPOTS[stepId] || [];
+    spots.forEach(function (spot) {
+      var btn = createEl(
+        "button",
+        "eno-hotspot pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0D9488]/90 hover:bg-[#0D9488] border-2 border-white text-white text-xs font-extrabold flex items-center justify-center shadow-lg"
+      );
+      btn.type = "button";
+      btn.style.left = spot.x + "%";
+      btn.style.top = spot.y + "%";
+      btn.textContent = "+";
+      btn.setAttribute("aria-label", spot.label);
+      btn.title = spot.label;
+
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var pop = qs("hotspot-popover");
+        if (!pop) return;
+        qs("hotspot-popover-title").textContent = spot.label;
+        qs("hotspot-popover-desc").textContent = spot.detail;
+        pop.classList.remove("hidden");
+      });
+
+      layer.appendChild(btn);
+    });
+  }
+
   function renderTourStep(index) {
     var steps = (state.data && state.data.tourSteps) || [];
     if (!steps.length) return;
@@ -228,8 +318,13 @@
     var captionEl = qs("tour-step-caption");
 
     if (mainImg) {
+      mainImg.style.opacity = "0.25";
+      mainImg.onload = function () {
+        mainImg.style.opacity = "1";
+      };
       mainImg.src = step.photo;
       mainImg.alt = step.alt || step.title;
+      if (mainImg.complete) mainImg.style.opacity = "1";
     }
     if (stepBadge) stepBadge.textContent = "Étape " + step.stepNumber + " / " + steps.length;
     if (statusBadge) {
@@ -239,6 +334,8 @@
     if (subtitleEl) subtitleEl.textContent = step.subtitle || "";
     if (titleEl) titleEl.textContent = step.title || "";
     if (captionEl) captionEl.textContent = step.caption || "";
+
+    renderTourHotspots(step.id);
 
     var thumbButtons = document.querySelectorAll(".tour-thumb-btn");
     thumbButtons.forEach(function (btn, idx) {
@@ -367,6 +464,100 @@
         var steps = (state.data && state.data.tourSteps) || [];
         var step = steps[state.currentTourIndex];
         if (step && step.placeId) focusPlaceOnPlan(step.placeId);
+      });
+    }
+
+    // Contrôles d'immersion (parallaxe perspective 3D douce + Ken Burns + lecture guidée + plein écran)
+    var viewport = qs("immersion-viewport");
+    var immersionBtn = qs("toggle-immersion-btn");
+    var autoplayBtn = qs("toggle-autoplay-btn");
+    var autoplayWrap = qs("tour-autoplay-progress-wrap");
+    var autoplayBar = qs("tour-autoplay-progress");
+    var fullscreenBtn = qs("toggle-fullscreen-btn");
+    var popCloseBtn = qs("hotspot-popover-close");
+
+    if (popCloseBtn) {
+      popCloseBtn.addEventListener("click", closeHotspotPopover);
+    }
+
+    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced && viewport) {
+      immersionState.enabled = false;
+      viewport.classList.remove("immersion-active");
+    }
+
+    if (viewport) {
+      viewport.addEventListener("mousemove", function (e) {
+        if (!immersionState.enabled) return;
+        var rect = viewport.getBoundingClientRect();
+        var nx = (e.clientX - rect.left) / rect.width - 0.5;
+        var ny = (e.clientY - rect.top) / rect.height - 0.5;
+        var rx = (-ny * 4.5).toFixed(2);
+        var ry = (nx * 5.5).toFixed(2);
+        viewport.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+      });
+      viewport.addEventListener("mouseleave", function () {
+        viewport.style.transform = "rotateX(0deg) rotateY(0deg)";
+      });
+    }
+
+    if (immersionBtn && viewport) {
+      immersionBtn.addEventListener("click", function () {
+        immersionState.enabled = !immersionState.enabled;
+        viewport.classList.toggle("immersion-active", immersionState.enabled);
+        if (!immersionState.enabled) {
+          viewport.style.transform = "rotateX(0deg) rotateY(0deg)";
+        }
+        immersionBtn.setAttribute("aria-pressed", String(immersionState.enabled));
+        immersionBtn.querySelector("span:last-child").textContent = immersionState.enabled ? "Effet immersion : ON" : "Effet immersion : OFF";
+      });
+    }
+
+    function stopAutoplay() {
+      if (immersionState.autoplayTimer) {
+        clearInterval(immersionState.autoplayTimer);
+        immersionState.autoplayTimer = null;
+      }
+      immersionState.autoplayElapsed = 0;
+      if (autoplayWrap) autoplayWrap.classList.add("hidden");
+      if (autoplayBar) autoplayBar.style.width = "0%";
+      if (autoplayBtn) {
+        autoplayBtn.setAttribute("aria-pressed", "false");
+        autoplayBtn.textContent = "▶ Lecture guidée";
+      }
+    }
+
+    if (autoplayBtn) {
+      autoplayBtn.addEventListener("click", function () {
+        if (immersionState.autoplayTimer) {
+          stopAutoplay();
+          return;
+        }
+        autoplayBtn.setAttribute("aria-pressed", "true");
+        autoplayBtn.textContent = "⏸ Pause visite";
+        if (autoplayWrap) autoplayWrap.classList.remove("hidden");
+        var duration = 5000;
+        var tick = 100;
+        immersionState.autoplayElapsed = 0;
+        immersionState.autoplayTimer = setInterval(function () {
+          immersionState.autoplayElapsed += tick;
+          var pct = Math.min(100, Math.round((immersionState.autoplayElapsed / duration) * 100));
+          if (autoplayBar) autoplayBar.style.width = pct + "%";
+          if (immersionState.autoplayElapsed >= duration) {
+            immersionState.autoplayElapsed = 0;
+            renderTourStep(state.currentTourIndex + 1);
+          }
+        }, tick);
+      });
+    }
+
+    if (fullscreenBtn && viewport) {
+      fullscreenBtn.addEventListener("click", function () {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(function () {});
+        } else if (viewport.requestFullscreen) {
+          viewport.requestFullscreen().catch(function () {});
+        }
       });
     }
 
