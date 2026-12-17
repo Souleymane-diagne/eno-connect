@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Découvrir l'ENO — Keur Massar | ENO CONNECT</title>
+  <meta name="description" content="Localisation, itinéraire, visite photographique guidée, plan provisoire et recherche de bureaux ou salles de l'ENO de Keur Massar.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            enoNavy: '#10243B',
+            enoTeal: '#0D9488',
+            enoTealDark: '#0F766E',
+            enoSlate: '#F1F5F9'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+  <!-- Bandeau d'indépendance -->
+  <div class="bg-[#10243B] text-slate-100 text-xs sm:text-sm py-2 px-4 text-center border-b border-white/10">
+    <span>Initiative étudiante indépendante — <strong>ENO CONNECT</strong> n'est pas un service officiel de l'UN-CHK.</span>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 font-bold text-[#10243B] text-lg tracking-tight">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#10243B] text-white text-sm font-extrabold">EC</span>
+        <span>ENO <span class="text-[#0D9488]">CONNECT</span></span>
+      </a>
+
+      <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#10243B] hover:bg-slate-100" aria-controls="mobile-nav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-700" aria-label="Navigation principale">
+        <a href="index.html" class="hover:text-[#0D9488] transition-colors">Accueil</a>
+        <a href="#localisation" class="hover:text-[#0D9488] transition-colors">Localisation</a>
+        <a href="#visite" class="hover:text-[#0D9488] transition-colors">Visite guidée</a>
+        <a href="#plan" class="hover:text-[#0D9488] transition-colors">Plan provisoire</a>
+        <a href="#recherche" class="hover:text-[#0D9488] transition-colors">Rechercher</a>
+        <button type="button" id="open-report-header-btn" class="inline-flex items-center gap-1.5 border border-slate-300 hover:border-[#0D9488] text-[#10243B] px-3 py-1.5 rounded-lg transition-colors">
+          Signaler une erreur
+        </button>
+      </nav>
+    </div>
+
+    <nav id="mobile-nav" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium" aria-label="Navigation mobile">
+      <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-slate-100">Accueil</a>
+      <a href="#localisation" class="block py-2 px-3 rounded-lg hover:bg-slate-100">1. Localisation &amp; accès</a>
+      <a href="#visite" class="block py-2 px-3 rounded-lg hover:bg-slate-100">2. Visite photographique guidée</a>
+      <a href="#plan" class="block py-2 px-3 rounded-lg hover:bg-slate-100">3. Plan provisoire non validé</a>
+      <a href="#recherche" class="block py-2 px-3 rounded-lg hover:bg-slate-100">4. Recherche &amp; fiches lieux</a>
+      <a href="#verification" class="block py-2 px-3 rounded-lg hover:bg-slate-100">5. À vérifier sur place</a>
+    </nav>
+  </header>
+
+  <!-- Sous-en-tête rubrique -->
+  <section class="bg-[#10243B] text-white py-8 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-teal-300">Rubrique « Découvrir l'ENO » • Keur Massar</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold">Préparer son trajet, visiter les espaces et trouver un service</h1>
+        <p class="text-sm text-slate-200">
+          Les informations affichées s'appuient uniquement sur les 30 photos observées. Toute donnée non relevée sur place (GPS exact, étages, horaires, noms de salles non confirmés) est signalée explicitement.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 text-xs sm:text-sm">
+        <a href="#localisation" class="bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold px-4 py-2.5 rounded-xl transition-colors">Localiser l'ENO</a>
+        <a href="#visite" class="bg-white text-[#10243B] hover:bg-slate-100 font-semibold px-4 py-2.5 rounded-xl transition-colors">Visiter l'ENO</a>
+        <a href="#recherche" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-4 py-2.5 rounded-xl transition-colors">Trouver un service</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- État de chargement / erreur global JSON -->
+  <div id="data-error-banner" class="hidden max-w-6xl mx-auto mt-6 px-4 sm:px-6" role="alert">
+    <div class="bg-red-50 border border-red-200 text-red-900 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="font-bold text-sm">Impossible de charger l'inventaire des lieux.</p>
+        <p class="text-xs mt-0.5">Vérifiez votre connexion ou rechargez la page (le serveur HTTP local doit servir <code>data/eno-keur-massar.json</code>).</p>
+      </div>
+      <button id="retry-load-btn" type="button" class="px-3.5 py-2 rounded-lg bg-red-700 text-white text-xs font-semibold hover:bg-red-800">Réessayer</button>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-12">
+    <!-- 1. LOCALISATION ET ACCÈS -->
+    <section id="localisation" aria-labelledby="title-localisation" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Étape 1 • Préparer mon trajet</span>
+          <h2 id="title-localisation" class="text-2xl font-extrabold text-[#10243B] mt-1">Localisation et accès à l'ENO de Keur Massar</h2>
+        </div>
+        <span id="gps-status-pill" class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">
+          Position GPS exacte à confirmer
+        </span>
+      </div>
+
+      <div id="gps-placeholder-alert" class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950 space-y-1">
+        <p class="font-bold">Information de précision importante :</p>
+        <p>
+          Les coordonnées GPS exactes de l'entrée principale n'ont pas encore été relevées sur place. La carte ci-dessous cadre uniquement la <strong>zone indicative de Keur Massar</strong> sans placer de marqueur précis fictif. Vérifiez votre point d'arrivée sur place.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Carte Leaflet -->
+        <div class="lg:col-span-7 space-y-3">
+          <div id="eno-map" class="w-full h-80 sm:h-96 rounded-xl border border-slate-200 bg-slate-100 overflow-hidden" role="region" aria-label="Carte de localisation indicative de l'ENO de Keur Massar"></div>
+          <div id="map-fallback" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700 space-y-2">
+            <p class="font-bold text-[#10243B]">Carte interactive indisponible hors ligne ou bloquée</p>
+            <p>Vous pouvez tout de même préparer votre trajet grâce aux boutons d'itinéraire externe ci-contre.</p>
+          </div>
+          <p class="text-xs text-slate-500">Fond de carte OpenStreetMap via Leaflet. Aucune donnée de localisation n'est enregistrée.</p>
+        </div>
+
+        <!-- Outils d'itinéraire -->
+        <div class="lg:col-span-5 space-y-5 bg-slate-50 rounded-xl border border-slate-200 p-5">
+          <div class="space-y-2">
+            <h3 class="font-bold text-[#10243B] text-base">Itinéraire depuis ma position</h3>
+            <p class="text-xs text-slate-600">
+              Votre position GPS est demandée <strong>uniquement lorsque vous cliquez</strong> sur le bouton ci-dessous et n'est jamais stockée.
+            </p>
+            <button id="geo-route-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold px-4 py-3 rounded-xl text-sm transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+              </svg>
+              <span>Itinéraire depuis ma position</span>
+            </button>
+            <p id="geo-feedback" class="text-xs text-slate-600 min-h-[1rem]" aria-live="polite"></p>
+          </div>
+
+          <hr class="border-slate-200">
+
+          <!-- Départ manuel (autre commune ou région) -->
+          <form id="manual-route-form" class="space-y-3">
+            <label for="manual-origin-input" class="block font-bold text-[#10243B] text-sm">
+              Vous venez d'une autre commune ou région ?
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="manual-origin-input"
+                type="text"
+                placeholder="Ex. Dakar Plateau, Thiès, Rufisque..."
+                class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400"
+              >
+              <button type="submit" class="bg-[#10243B] hover:bg-slate-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors whitespace-nowrap">
+                Calculer
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5" aria-label="Exemples de points de départ">
+              <button type="button" class="origin-chip text-xs bg-white border border-slate-300 hover:border-[#0D9488] px-2.5 py-1 rounded-full text-slate-700" data-origin="Dakar Plateau, Sénégal">Dakar Plateau</button>
+              <button type="button" class="origin-chip text-xs bg-white border border-slate-300 hover:border-[#0D9488] px-2.5 py-1 rounded-full text-slate-700" data-origin="Guédiawaye, Sénégal">Guédiawaye</button>
+              <button type="button" class="origin-chip text-xs bg-white border border-slate-300 hover:border-[#0D9488] px-2.5 py-1 rounded-full text-slate-700" data-origin="Rufisque, Sénégal">Rufisque</button>
+              <button type="button" class="origin-chip text-xs bg-white border border-slate-300 hover:border-[#0D9488] px-2.5 py-1 rounded-full text-slate-700" data-origin="Thiès, Sénégal">Thiès</button>
+              <button type="button" class="origin-chip text-xs bg-white border border-slate-300 hover:border-[#0D9488] px-2.5 py-1 rounded-full text-slate-700" data-origin="Saint-Louis, Sénégal">Saint-Louis</button>
+            </div>
+          </form>
+
+          <hr class="border-slate-200">
+
+          <div class="space-y-2.5">
+            <a id="gmaps-direct-link" href="https://www.google.com/maps/search/?api=1&query=ENO+Keur+Massar+Senegal" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-white border border-slate-300 hover:border-[#0D9488] text-[#10243B] font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors">
+              <span>Ouvrir dans Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <div class="bg-white rounded-lg border border-slate-200 p-3 text-xs text-slate-600 space-y-1">
+              <p class="font-semibold text-[#10243B]">Repères extérieurs (arrêts / axes) :</p>
+              <p id="exterior-landmarks-status">Aucun repère transport validé pour l'instant — à vérifier sur place avant publication définitive.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VISITE PHOTOGRAPHIQUE GUIDÉE -->
+    <section id="visite" aria-labelledby="title-visite" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Étape 2 • Découvrir les espaces</span>
+          <h2 id="title-visite" class="text-2xl font-extrabold text-[#10243B] mt-1">Visite photographique guidée</h2>
+        </div>
+        <span class="text-xs font-medium text-slate-600 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full">
+          Parcours photo guidé (pas de 3D simulée)
+        </span>
+      </div>
+
+      <p class="text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+        Découvrez l'ENO étape par étape à travers des photos réelles. Une future visite 360° interactive (Marzipano) pourra être ajoutée ultérieurement après capture de panoramas 360° sur place.
+      </p>
+
+      <!-- Visionneuse principale -->
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200">
+            <img
+              id="tour-main-img"
+              src="assets/media/photos/eno-01.jpg"
+              alt="Façade extérieure blanche de l'ENO de Keur Massar"
+              class="w-full h-72 sm:h-[430px] object-contain bg-[#0b1726]"
+              decoding="async"
+            >
+            <div class="absolute top-3 left-3 flex flex-wrap gap-2">
+              <span id="tour-step-badge" class="bg-[#10243B]/90 text-white text-xs font-bold px-3 py-1.5 rounded-full backdrop-blur">
+                Étape 1 / 16
+              </span>
+              <span id="tour-status-badge" class="bg-teal-600/95 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                Confirmé visuellement
+              </span>
+            </div>
+          </div>
+
+          <!-- Contrôles Précédent / Suivant -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="tour-prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-[#10243B]">
+                ← Précédent
+              </button>
+              <button id="tour-next-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold">
+                Suivant →
+              </button>
+            </div>
+            <p class="text-xs text-slate-500">Astuce clavier : utilisez les flèches ← et →</p>
+          </div>
+        </div>
+
+        <!-- Panneau d'infos de l'étape -->
+        <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div class="space-y-1.5">
+            <p id="tour-step-subtitle" class="text-xs font-semibold uppercase tracking-wide text-[#0D9488]">Approche extérieure</p>
+            <h3 id="tour-step-title" class="text-xl font-extrabold text-[#10243B]">Approche et façade extérieure</h3>
+          </div>
+          <p id="tour-step-caption" class="text-sm text-slate-700 leading-relaxed"></p>
+
+          <div class="space-y-2 pt-2">
+            <button id="tour-open-card-btn" type="button" class="w-full bg-[#10243B] hover:bg-slate-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors">
+              Ouvrir la fiche du lieu
+            </button>
+            <button id="tour-show-plan-btn" type="button" class="w-full bg-white border border-slate-300 hover:border-[#0D9488] text-[#10243B] font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors">
+              Voir sur le plan provisoire
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre de vignettes des étapes -->
+      <div class="space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Étapes du parcours photographique</p>
+        <div id="tour-thumbs" class="thumb-strip flex gap-3 overflow-x-auto pb-2" role="list" aria-label="Vignettes de la visite guidée"></div>
+      </div>
+
+      <!-- Galerie complète des 30 photos optimisées -->
+      <div class="border-t border-slate-200 pt-4">
+        <button id="toggle-all-photos-btn" type="button" aria-expanded="false" aria-controls="all-photos-drawer" class="inline-flex items-center gap-2 text-sm font-semibold text-[#10243B] hover:text-[#0D9488]">
+          <span>Afficher l'inventaire complet des 30 photos optimisées</span>
+          <span id="toggle-all-photos-icon">▼</span>
+        </button>
+        <div id="all-photos-drawer" class="hidden mt-4 space-y-3">
+          <p class="text-xs text-slate-600">
+            Toutes les 30 photos issues de la planche contact (copies web compressées avec floutage des visages et plaques nominatives). La vidéo MP4 brute de 2 secondes est conservée dans les archives du dépôt sans intégration publique.
+          </p>
+          <div id="all-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PLAN INTERACTIF PROVISOIRE -->
+    <section id="plan" aria-labelledby="title-plan" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Étape 3 • Repérage schématique</span>
+          <h2 id="title-plan" class="text-2xl font-extrabold text-[#10243B] mt-1">Plan provisoire non validé</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">
+          Plan provisoire non validé — Non à l'échelle
+        </span>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+        <strong>Avertissement :</strong> le plan architectural réel, le nombre exact d'étages, les distances et l'ordre exact des portes dans les couloirs ne sont pas encore relevés. Cette vue regroupe uniquement les espaces observés par <strong>famille fonctionnelle</strong> (sans position relative inventée).
+      </div>
+
+      <!-- Schéma 2D par zones fonctionnelles -->
+      <div id="plan-zones-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 4. RECHERCHE DE LIEU & FICHES -->
+    <section id="recherche" aria-labelledby="title-recherche" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Étape 4 • Trouver le bon endroit</span>
+          <h2 id="title-recherche" class="text-2xl font-extrabold text-[#10243B] mt-1">Rechercher un lieu ou un service</h2>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 px-3 py-2 rounded-xl cursor-pointer">
+          <input id="include-unconfirmed-toggle" type="checkbox" class="rounded border-slate-300 text-[#0D9488] focus:ring-[#0D9488]">
+          <span>Inclure les espaces « à confirmer »</span>
+        </label>
+      </div>
+
+      <div class="space-y-4">
+        <div class="relative">
+          <label for="place-search-input" class="sr-only">Rechercher un lieu, un bureau ou une salle</label>
+          <input
+            id="place-search-input"
+            type="search"
+            placeholder="Ex. Information et orientation, toilettes, salle de cours, visioconférence, bureau..."
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-3.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400"
+          >
+        </div>
+
+        <!-- Filtres rapides -->
+        <div id="quick-filter-chips" class="flex flex-wrap gap-2" role="group" aria-label="Filtres rapides de lieux">
+          <button type="button" class="filter-chip active px-3 py-1.5 rounded-full text-xs font-semibold bg-[#10243B] text-white" data-query="">Tous les lieux</button>
+          <button type="button" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800" data-query="orientation">Information et orientation</button>
+          <button type="button" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800" data-query="toilettes">Toilettes</button>
+          <button type="button" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800" data-query="cours">Salle de cours</button>
+          <button type="button" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800" data-query="visioconférence">Visioconférence</button>
+          <button type="button" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800" data-query="bureau">Bureau administratif</button>
+          <button type="button" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800" data-query="escalier">Escalier</button>
+          <button type="button" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800" data-query="attente">Espace d'attente</button>
+          <button type="button" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800" data-query="cafétéria">Cafétéria</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <p id="search-results-count" aria-live="polite">Chargement des lieux...</p>
+        <p id="hidden-unconfirmed-hint" class="hidden text-amber-800 font-medium"></p>
+      </div>
+
+      <!-- Grille de résultats -->
+      <div id="places-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 5. INFORMATIONS À VÉRIFIER SUR PLACE & CONFIDENTIALITÉ -->
+    <section id="verification" aria-labelledby="title-verification" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Gouvernance &amp; fiabilité</span>
+          <h2 id="title-verification" class="text-2xl font-extrabold text-[#10243B] mt-1">Informations restant à vérifier sur place</h2>
+        </div>
+        <button id="open-report-section-btn" type="button" class="inline-flex items-center gap-2 bg-[#10243B] hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors">
+          Signaler une information incorrecte
+        </button>
+      </div>
+
+      <div id="checklist-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+        <p class="font-bold text-[#10243B]">Engagements de confidentialité et de transparence :</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Aucun visage reconnaissable ni plaque nominative de personnel n'est affiché sur les copies web sans autorisation.</li>
+          <li>La géolocalisation du visiteur n'est demandée qu'au clic explicite et n'est jamais enregistrée.</li>
+          <li>ENO CONNECT est une initiative indépendante et n'est pas un service officiel de l'UN-CHK.</li>
+          <li>Dernière vérification documentaire : <strong id="footer-last-verified">17 décembre 2026</strong>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#10243B] text-slate-300 text-xs sm:text-sm py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="font-semibold text-white">ENO CONNECT — Rubrique « Découvrir l'ENO » (Keur Massar)</p>
+        <p>Initiative étudiante indépendante • Dernière vérification : 17 décembre 2026.</p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="text-teal-300 hover:underline">Accueil</a>
+        <a href="#localisation" class="text-teal-300 hover:underline">Localisation</a>
+        <a href="#visite" class="text-teal-300 hover:underline">Visite guidée</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALE FICHE DE LIEU -->
+  <div id="place-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/70 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="modal-place-title" hidden>
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-4 z-10">
+        <div>
+          <span id="modal-place-category" class="text-xs font-bold uppercase tracking-wider text-[#0D9488]"></span>
+          <h3 id="modal-place-title" class="text-lg sm:text-xl font-extrabold text-[#10243B]"></h3>
+        </div>
+        <button id="close-place-modal-btn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900" aria-label="Fermer la fiche du lieu">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <div class="rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+          <img id="modal-place-img" src="" alt="" class="w-full h-64 sm:h-80 object-contain bg-[#0b1726]">
+        </div>
+        <div id="modal-place-gallery" class="flex flex-wrap gap-2"></div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modal-place-status" class="text-xs font-bold px-3 py-1 rounded-full"></span>
+          <span class="text-xs text-slate-500">Vérifié le <span id="modal-place-verified">17 décembre 2026</span></span>
+        </div>
+
+        <p id="modal-place-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+
+        <dl class="grid sm:grid-cols-2 gap-3 bg-slate-50 rounded-xl border border-slate-200 p-4 text-xs sm:text-sm">
+          <div>
+            <dt class="font-semibold text-slate-500">Étage</dt>
+            <dd id="modal-place-floor" class="font-medium text-[#10243B] mt-0.5"></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-500">Repère observé</dt>
+            <dd id="modal-place-landmark" class="font-medium text-[#10243B] mt-0.5"></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-500">Horaires officiels</dt>
+            <dd id="modal-place-hours" class="font-medium text-[#10243B] mt-0.5"></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-500">Note d'accès</dt>
+            <dd id="modal-place-access" class="font-medium text-[#10243B] mt-0.5"></dd>
+          </div>
+        </dl>
+
+        <p id="modal-place-privacy" class="hidden text-xs bg-teal-50 border border-teal-200 text-teal-900 rounded-xl px-3.5 py-2.5"></p>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+          <button id="modal-view-plan-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold">
+            Voir sur le plan provisoire
+          </button>
+          <button id="modal-report-place-btn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:border-red-400 text-slate-700 hover:text-red-700 text-sm font-semibold">
+            Signaler une information incorrecte
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE SIGNALEMENT INFORMATION INCORRECTE -->
+  <div id="report-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/70 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="report-modal-title" hidden>
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="border-b border-slate-200 px-5 py-4 flex items-center justify-between">
+        <h3 id="report-modal-title" class="text-lg font-extrabold text-[#10243B]">Signaler une information incorrecte</h3>
+        <button id="close-report-modal-btn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Fermer la fenêtre de signalement">✕</button>
+      </div>
+
+      <form id="report-form" class="p-5 space-y-4">
+        <p class="text-xs text-slate-600">
+          Signalez un libellé inexact, un étage confirmé, des coordonnées GPS vérifiées ou un problème de confidentialité. Le signalement est enregistré localement et peut être copié pour l'équipe gestionnaire.
+        </p>
+
+        <div>
+          <label for="report-place-input" class="block text-xs font-semibold text-slate-700 mb-1">Lieu concerné</label>
+          <input id="report-place-input" type="text" required placeholder="Ex. Bureau Administrateur, Entrée principale..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+        </div>
+
+        <div>
+          <label for="report-type-select" class="block text-xs font-semibold text-slate-700 mb-1">Type d'anomalie</label>
+          <select id="report-type-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+            <option value="Libellé / nom de salle">Libellé / nom de salle</option>
+            <option value="Coordonnées GPS / accès">Coordonnées GPS / accès</option>
+            <option value="Étage / emplacement sur le plan">Étage / emplacement sur le plan</option>
+            <option value="Horaires d'ouverture">Horaires d'ouverture</option>
+            <option value="Confidentialité / photo à retirer">Confidentialité / photo à retirer</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="report-details-input" class="block text-xs font-semibold text-slate-700 mb-1">Précisions</label>
+          <textarea id="report-details-input" rows="3" required placeholder="Décrivez la correction à apporter..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></textarea>
+        </div>
+
+        <div id="report-success-box" class="hidden bg-teal-50 border border-teal-200 text-teal-900 rounded-xl p-3 text-xs space-y-2">
+          <p class="font-bold">Signalement enregistré dans votre navigateur.</p>
+          <button id="copy-report-btn" type="button" class="underline font-semibold">Copier le résumé pour l'envoyer au gestionnaire</button>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-report-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700">Fermer</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold">Enregistrer le signalement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

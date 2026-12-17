@@ -1,0 +1,897 @@
+{
+  "meta": {
+    "establishment": "ENO de Keur Massar",
+    "lastVerified": "2026-12-17",
+    "planStatus": "provisional_unvalidated",
+    "planNotice": "Plan provisoire non validé : les étages, distances, connexions exactes et l'ordre réel des salles n'ont pas encore été relevés sur place.",
+    "tourNotice": "Parcours photographique guidé basé sur les 30 photos disponibles. Il ne s'agit pas d'une visite 3D libre ; une visite 360° nécessitera la capture de panoramas 360°.",
+    "mediaCounts": {
+      "photos": 30,
+      "videos": 1,
+      "videoNote": "La vidéo MP4 fournie dans le dossier d'origine (2 s) montre uniquement le sol et n'est pas exploitable comme visite."
+    }
+  },
+  "places": [
+    {
+      "id": "facade-exterieure",
+      "name": "Façade extérieure et clôture",
+      "category": "Extérieur & accès",
+      "zone": "exterior",
+      "status": "confirmed",
+      "shortDescription": "Bâtiment blanc à plusieurs niveaux avec clôture, cour et poste d'accès extérieur.",
+      "description": "Vue d'approche de l'ENO de Keur Massar depuis l'extérieur : bâtiment blanc à plusieurs niveaux doté d'une large verrière centrale, clôture périmétrique, cour arborée et guérite d'entrée.",
+      "floor": null,
+      "floorLabel": "Extérieur (rez-de-chaussée / accès)",
+      "landmark": "Clôture et accès principal visibles depuis la façade",
+      "hours": null,
+      "hoursLabel": "Horaires d'ouverture à confirmer officiellement",
+      "accessNote": "Accès extérieur visible sur les photos 01, 02 et 06. Repères routiers et arrêts de transport à vérifier sur place.",
+      "privacyNote": null,
+      "keywords": ["extérieur", "façade", "bâtiment", "entrée", "clôture", "arrivée", "keur massar"],
+      "photos": [
+        {
+          "number": 1,
+          "web": "assets/media/photos/eno-01.jpg",
+          "thumb": "assets/media/thumbs/eno-01.jpg",
+          "alt": "Façade extérieure blanche à plusieurs niveaux de l'ENO de Keur Massar derrière la clôture"
+        },
+        {
+          "number": 2,
+          "web": "assets/media/photos/eno-02.jpg",
+          "thumb": "assets/media/thumbs/eno-02.jpg",
+          "alt": "Vue rapprochée de la façade principale et de la grande verrière centrale"
+        },
+        {
+          "number": 6,
+          "web": "assets/media/photos/eno-06.jpg",
+          "thumb": "assets/media/thumbs/eno-06.jpg",
+          "alt": "Cour extérieure, clôture, poste de garde et accès du bâtiment"
+        }
+      ],
+      "tourStepId": "step-01"
+    },
+    {
+      "id": "entree-principale",
+      "name": "Entrée principale vitrée",
+      "category": "Extérieur & accès",
+      "zone": "exterior",
+      "status": "confirmed",
+      "shortDescription": "Doubles portes vitrées portant le panneau « Entrée » ouvrant sur l'intérieur du bâtiment.",
+      "description": "Portes d'accès principales vitrées munies de rampes extérieures latérales et du panneau « Entrée ».",
+      "floor": null,
+      "floorLabel": "Niveau d'entrée (étage exact non inventorié)",
+      "landmark": "Située dans l'axe de la façade principale",
+      "hours": null,
+      "hoursLabel": "Horaires à confirmer officiellement",
+      "accessNote": "Accessibilité PMR complète à confirmer sur place.",
+      "privacyNote": "Reflet dans la vitre flouté par mesure de confidentialité.",
+      "keywords": ["entrée", "porte", "vitrée", "accueil", "accès"],
+      "photos": [
+        {
+          "number": 3,
+          "web": "assets/media/photos/eno-03.jpg",
+          "thumb": "assets/media/thumbs/eno-03.jpg",
+          "alt": "Doubles portes vitrées de l'entrée principale avec panneau Entrée"
+        }
+      ],
+      "tourStepId": "step-02"
+    },
+    {
+      "id": "information-orientation",
+      "name": "Information et Orientation",
+      "category": "Accueil & orientation",
+      "zone": "accueil",
+      "status": "confirmed",
+      "shortDescription": "Hall principal avec panneau mural « BIENVENUE – INFORMATION ET ORIENTATION », comptoir et bancs.",
+      "description": "Espace d'accueil intérieur immédiatement identifiable par l'inscription murale « BIENVENUE – INFORMATION ET ORIENTATION », un comptoir gris et des bancs en bois.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer (probablement niveau d'entrée)",
+      "landmark": "Panneau mural « BIENVENUE – INFORMATION ET ORIENTATION »",
+      "hours": null,
+      "hoursLabel": "Horaires de permanence à confirmer officiellement",
+      "accessNote": "Premier point de repère recommandé pour les nouveaux étudiants et visiteurs.",
+      "privacyNote": "Personnes présentes sur la photo d'origine floutées par respect de la vie privée.",
+      "keywords": ["information", "orientation", "accueil", "bienvenue", "comptoir", "renseignement", "hall"],
+      "photos": [
+        {
+          "number": 4,
+          "web": "assets/media/photos/eno-04.jpg",
+          "thumb": "assets/media/thumbs/eno-04.jpg",
+          "alt": "Hall d'accueil avec panneau BIENVENUE INFORMATION ET ORIENTATION et comptoir"
+        }
+      ],
+      "tourStepId": "step-03"
+    },
+    {
+      "id": "espace-attente",
+      "name": "Espace d'attente",
+      "category": "Accueil & orientation",
+      "zone": "accueil",
+      "status": "confirmed",
+      "shortDescription": "Rangée de sièges métalliques d'attente dans un couloir intérieur, équipée d'un extincteur.",
+      "description": "Zone dédiée à l'attente comprenant trois banquettes métalliques alignées le long du mur, à proximité d'un extincteur et de tableaux encadrés.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Repère interne précis à confirmer",
+      "hours": null,
+      "hoursLabel": "Horaires d'accès à confirmer",
+      "accessNote": "Accessible aux visiteurs et étudiants en attente de rendez-vous.",
+      "privacyNote": "Portraits muraux floutés sur la copie web par précaution.",
+      "keywords": ["attente", "sièges", "chaises", "banc", "repos", "accueil"],
+      "photos": [
+        {
+          "number": 21,
+          "web": "assets/media/photos/eno-21.jpg",
+          "thumb": "assets/media/thumbs/eno-21.jpg",
+          "alt": "Espace d'attente équipé de sièges métalliques alignés"
+        }
+      ],
+      "tourStepId": "step-04"
+    },
+    {
+      "id": "bureau-assistante-administrative",
+      "name": "Bureau Assistante Administrative",
+      "category": "Administration",
+      "zone": "administration",
+      "status": "confirmed",
+      "shortDescription": "Bureau administratif identifié par le panneau « Bureau Assistante Administrative ».",
+      "description": "Bureau signalé au-dessus de la porte en bois par le panneau « Bureau Assistante Administrative ».",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau au-dessus de la porte",
+      "hours": null,
+      "hoursLabel": "Horaires de réception à confirmer officiellement",
+      "accessNote": "Les modalités de prise de rendez-vous et d'accueil étudiant sont à confirmer.",
+      "privacyNote": "Plaque nominative présente sur le mur masquée par confidentialité (nom non publié sans accord).",
+      "keywords": ["bureau", "assistante", "administrative", "administration", "secrétariat", "dossier"],
+      "photos": [
+        {
+          "number": 23,
+          "web": "assets/media/photos/eno-23.jpg",
+          "thumb": "assets/media/thumbs/eno-23.jpg",
+          "alt": "Porte du Bureau Assistante Administrative avec plaque nominative floutée"
+        }
+      ],
+      "tourStepId": "step-05"
+    },
+    {
+      "id": "bureau-administrateur",
+      "name": "Bureau Administrateur",
+      "category": "Administration",
+      "zone": "administration",
+      "status": "confirmed",
+      "shortDescription": "Bureau identifié par le panneau « BUREAU ADMINISTRATEUR ».",
+      "description": "Bureau signalé au-dessus de la porte par le panneau « BUREAU ADMINISTRATEUR ».",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « BUREAU ADMINISTRATEUR »",
+      "hours": null,
+      "hoursLabel": "Horaires d'accueil à confirmer officiellement",
+      "accessNote": "Se présenter d'abord au comptoir Information et Orientation si besoin.",
+      "privacyNote": "Plaque nominative à droite de la porte masquée par confidentialité (nom non publié sans accord).",
+      "keywords": ["bureau", "administrateur", "direction", "administration", "responsable"],
+      "photos": [
+        {
+          "number": 24,
+          "web": "assets/media/photos/eno-24.jpg",
+          "thumb": "assets/media/thumbs/eno-24.jpg",
+          "alt": "Porte du Bureau Administrateur avec plaque nominative floutée"
+        }
+      ],
+      "tourStepId": "step-06"
+    },
+    {
+      "id": "bureau-responsable-pedagogique",
+      "name": "Bureau Responsable Pédagogique",
+      "category": "Administration",
+      "zone": "administration",
+      "status": "confirmed",
+      "shortDescription": "Bureau identifié par le panneau « Bureau Responsable Pédagogique ».",
+      "description": "Bureau situé en retrait du hall/couloir et identifié par le panneau « Bureau Responsable Pédagogique » au-dessus de la porte.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « Bureau Responsable Pédagogique »",
+      "hours": null,
+      "hoursLabel": "Permanences pédagogiques à confirmer officiellement",
+      "accessNote": "Utile pour les questions académiques et pédagogiques selon l'organisation de l'ENO.",
+      "privacyNote": "Plaque nominative et personnes visibles en arrière-plan floutées sur la copie web.",
+      "keywords": ["bureau", "responsable", "pédagogique", "études", "scolarité", "administration"],
+      "photos": [
+        {
+          "number": 5,
+          "web": "assets/media/photos/eno-05.jpg",
+          "thumb": "assets/media/thumbs/eno-05.jpg",
+          "alt": "Porte du Bureau Responsable Pédagogique"
+        }
+      ],
+      "tourStepId": "step-07"
+    },
+    {
+      "id": "couloirs",
+      "name": "Couloirs et circulations intérieures",
+      "category": "Circulations",
+      "zone": "circulation",
+      "status": "confirmed",
+      "shortDescription": "Circulations intérieures lumineuses reliant les salles, bureaux et cloisons vitrées.",
+      "description": "Couloirs carrelés desservant les différents bureaux et salles, avec bancs en bois et séparations vitrées.",
+      "floor": null,
+      "floorLabel": "Plusieurs niveaux observés (ordre exact à confirmer)",
+      "landmark": "Relie l'accueil aux autres espaces",
+      "hours": null,
+      "hoursLabel": "Selon horaires d'ouverture du bâtiment",
+      "accessNote": "L'ordre exact des portes le long de chaque couloir n'est pas déductible des photos seules.",
+      "privacyNote": null,
+      "keywords": ["couloir", "circulation", "passage", "porte", "vitrée"],
+      "photos": [
+        {
+          "number": 8,
+          "web": "assets/media/photos/eno-08.jpg",
+          "thumb": "assets/media/thumbs/eno-08.jpg",
+          "alt": "Hall intérieur avec banc en bois et double porte vitrée"
+        },
+        {
+          "number": 9,
+          "web": "assets/media/photos/eno-09.jpg",
+          "thumb": "assets/media/thumbs/eno-09.jpg",
+          "alt": "Couloir intérieur menant vers une cloison vitrée"
+        }
+      ],
+      "tourStepId": "step-08"
+    },
+    {
+      "id": "escalier",
+      "name": "Escalier intérieur",
+      "category": "Circulations",
+      "zone": "circulation",
+      "status": "confirmed",
+      "shortDescription": "Escalier intérieur carrelé avec rampe noire reliant les niveaux du bâtiment.",
+      "description": "Escalier intérieur reliant au moins deux niveaux du bâtiment. Le nombre exact d'étages desservis et la présence ou non d'un ascenseur restent à confirmer sur place.",
+      "floor": null,
+      "floorLabel": "Liaison entre niveaux (étages exacts à confirmer)",
+      "landmark": "Accès principal entre étages",
+      "hours": null,
+      "hoursLabel": "Selon horaires du bâtiment",
+      "accessNote": "Accessibilité PMR entre niveaux non vérifiée sur place.",
+      "privacyNote": null,
+      "keywords": ["escalier", "étage", "niveau", "monter", "descendre", "circulation"],
+      "photos": [
+        {
+          "number": 14,
+          "web": "assets/media/photos/eno-14.jpg",
+          "thumb": "assets/media/thumbs/eno-14.jpg",
+          "alt": "Escalier intérieur carrelé avec main courante noire"
+        }
+      ],
+      "tourStepId": "step-09"
+    },
+    {
+      "id": "amphitheatre",
+      "name": "Amphithéâtre",
+      "category": "Pédagogie & salles",
+      "zone": "pedagogie",
+      "status": "confirmed",
+      "shortDescription": "Salle équipée d'une estrade, identifiée par le panneau « Amphithéâtre ».",
+      "description": "Double porte en bois portant le panneau « Amphithéâtre » (avec une guirlande « Bienvenue » au-dessus), donnant vue sur une estrade intérieure.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « Amphithéâtre » au-dessus de la double porte",
+      "hours": null,
+      "hoursLabel": "Selon planning des cours et événements",
+      "accessNote": "Capacité exacte à confirmer auprès de l'administration.",
+      "privacyNote": null,
+      "keywords": ["amphithéâtre", "amphi", "cours", "conférence", "bienvenue", "estrade", "salle"],
+      "photos": [
+        {
+          "number": 12,
+          "web": "assets/media/photos/eno-12.jpg",
+          "thumb": "assets/media/thumbs/eno-12.jpg",
+          "alt": "Entrée de l'Amphithéâtre avec guirlande Bienvenue"
+        }
+      ],
+      "tourStepId": "step-10"
+    },
+    {
+      "id": "salle-de-cours",
+      "name": "Grande salle de cours",
+      "category": "Pédagogie & salles",
+      "zone": "pedagogie",
+      "status": "confirmed",
+      "shortDescription": "Grande salle équipée de nombreuses tables-bancs, tableau et équipement de projection.",
+      "description": "Salle d'enseignement spacieuse dotée de rangées de tables et chaises individuelles, larges fenêtres et tableau / surface de projection en façade.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Repère interne précis à confirmer",
+      "hours": null,
+      "hoursLabel": "Selon emploi du temps officiel",
+      "accessNote": "Nom officiel exact ou numéro de salle à confirmer si numérotée.",
+      "privacyNote": null,
+      "keywords": ["salle", "cours", "classe", "tables", "chaises", "projection", "tableau", "regroupement"],
+      "photos": [
+        {
+          "number": 7,
+          "web": "assets/media/photos/eno-07.jpg",
+          "thumb": "assets/media/thumbs/eno-07.jpg",
+          "alt": "Grande salle de cours avec rangées de tables et chaises"
+        }
+      ],
+      "tourStepId": "step-11"
+    },
+    {
+      "id": "open-speace-a",
+      "name": "Open Speace A (Espace informatique / travail)",
+      "category": "Pédagogie & salles",
+      "zone": "pedagogie",
+      "status": "needs_validation",
+      "shortDescription": "Salle vitrée signalée « OPEN SPEACE A » équipée d'écrans et d'un tableau blanc.",
+      "description": "Salle derrière une double porte vitrée noire portant l'affiche « OPEN SPEACE A ». Des postes informatiques/écrans et un tableau blanc sont visibles à l'intérieur.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « OPEN SPEACE A »",
+      "hours": null,
+      "hoursLabel": "Horaires d'accès libre ou réservé à confirmer",
+      "accessNote": "À confirmer : orthographe officielle (« Open Space A ») et conditions d'accès pour les étudiants.",
+      "privacyNote": null,
+      "keywords": ["open space", "open speace", "informatique", "ordinateurs", "salle", "cours", "travail"],
+      "photos": [
+        {
+          "number": 10,
+          "web": "assets/media/photos/eno-10.jpg",
+          "thumb": "assets/media/thumbs/eno-10.jpg",
+          "alt": "Porte vitrée de la salle Open Speace A"
+        }
+      ],
+      "tourStepId": "step-12"
+    },
+    {
+      "id": "open-speace-b",
+      "name": "Open Speace B (Salle informatique)",
+      "category": "Pédagogie & salles",
+      "zone": "pedagogie",
+      "status": "needs_validation",
+      "shortDescription": "Salle vitrée signalée « OPEN SPEACE B » équipée de nombreux postes informatiques.",
+      "description": "Salle lumineuse signalée « OPEN SPEACE B » avec plusieurs rangées d'ordinateurs/écrans et tableau blanc mural.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « OPEN SPEACE B »",
+      "hours": null,
+      "hoursLabel": "Horaires d'accès libre ou encadré à confirmer",
+      "accessNote": "À confirmer : orthographe officielle (« Open Space B »), lien exact avec la vue intérieure photo 11 et règles d'accès.",
+      "privacyNote": null,
+      "keywords": ["open space", "open speace", "informatique", "ordinateurs", "pc", "salle", "tp"],
+      "photos": [
+        {
+          "number": 16,
+          "web": "assets/media/photos/eno-16.jpg",
+          "thumb": "assets/media/thumbs/eno-16.jpg",
+          "alt": "Porte vitrée de la salle Open Speace B avec écrans visibles"
+        },
+        {
+          "number": 11,
+          "web": "assets/media/photos/eno-11.jpg",
+          "thumb": "assets/media/thumbs/eno-11.jpg",
+          "alt": "Vue intérieure d'une salle équipée d'écrans informatiques et d'un tableau blanc"
+        }
+      ],
+      "tourStepId": "step-12"
+    },
+    {
+      "id": "salle-videoconference",
+      "name": "Salle de Vidéo Conférence",
+      "category": "Pédagogie & salles",
+      "zone": "pedagogie",
+      "status": "confirmed",
+      "shortDescription": "Salle vitrée signalée « Salle de Vidéo Conférence » avec grande table de réunion en U.",
+      "description": "Salle dédiée aux visioconférences et réunions, accessible par une double porte vitrée identifiée par le panneau « Salle de Vidéo Conférence ».",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « Salle de Vidéo Conférence »",
+      "hours": null,
+      "hoursLabel": "Accès sur réservation / programme à confirmer",
+      "accessNote": "Usage réservé aux sessions de visioconférence, soutenances ou réunions selon le règlement de l'ENO.",
+      "privacyNote": null,
+      "keywords": ["visioconférence", "vidéo conférence", "réunion", "table", "conférence", "soutenance"],
+      "photos": [
+        {
+          "number": 27,
+          "web": "assets/media/photos/eno-27.jpg",
+          "thumb": "assets/media/thumbs/eno-27.jpg",
+          "alt": "Double porte vitrée de la Salle de Vidéo Conférence"
+        }
+      ],
+      "tourStepId": "step-13"
+    },
+    {
+      "id": "cafeteria",
+      "name": "Cafétéria",
+      "category": "Vie étudiante & services",
+      "zone": "services",
+      "status": "confirmed",
+      "shortDescription": "Espace vitré lumineux signalé « Cafétéria », aménagé avec tables rondes et chaises blanches.",
+      "description": "Espace de pause et de convivialité identifié par le panneau « Cafétéria » au-dessus d'une double porte vitrée, bénéficiant de grandes baies vitrées d'angle.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place (vue dégagée sur les environs)",
+      "landmark": "Panneau « Cafétéria »",
+      "hours": null,
+      "hoursLabel": "Horaires d'ouverture et restauration à confirmer",
+      "accessNote": "La photo 29 montre également la vue extérieure depuis une grande baie vitrée voisine.",
+      "privacyNote": "Silhouette assise près de la fenêtre floutée par précaution sur la photo 28.",
+      "keywords": ["cafétéria", "pause", "manger", "boire", "tables", "convivialité", "repos"],
+      "photos": [
+        {
+          "number": 28,
+          "web": "assets/media/photos/eno-28.jpg",
+          "thumb": "assets/media/thumbs/eno-28.jpg",
+          "alt": "Entrée vitrée de la Cafétéria"
+        },
+        {
+          "number": 30,
+          "web": "assets/media/photos/eno-30.jpg",
+          "thumb": "assets/media/thumbs/eno-30.jpg",
+          "alt": "Intérieur lumineux de la Cafétéria avec tables et chaises blanches"
+        },
+        {
+          "number": 29,
+          "web": "assets/media/photos/eno-29.jpg",
+          "thumb": "assets/media/thumbs/eno-29.jpg",
+          "alt": "Vue extérieure depuis les grandes baies vitrées de l'étage"
+        }
+      ],
+      "tourStepId": "step-14"
+    },
+    {
+      "id": "toilettes",
+      "name": "Toilettes",
+      "category": "Sanitaires",
+      "zone": "services",
+      "status": "confirmed",
+      "shortDescription": "Sanitaires signalés par le panneau « TOILETTES » avec lavabos visibles à l'entrée.",
+      "description": "Bloc sanitaire signalé au-dessus de la porte en bois par le panneau « TOILETTES » avec pictogramme.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « TOILETTES » au-dessus de la porte",
+      "hours": null,
+      "hoursLabel": "Selon horaires d'ouverture du bâtiment",
+      "accessNote": "Plusieurs portes sanitaires ont été photographiées (étages/répartition H-F à confirmer sur place).",
+      "privacyNote": null,
+      "keywords": ["toilettes", "wc", "sanitaires", "lavabo", "eau"],
+      "photos": [
+        {
+          "number": 13,
+          "web": "assets/media/photos/eno-13.jpg",
+          "thumb": "assets/media/thumbs/eno-13.jpg",
+          "alt": "Porte signalée TOILETTES avec pictogramme"
+        },
+        {
+          "number": 17,
+          "web": "assets/media/photos/eno-17.jpg",
+          "thumb": "assets/media/thumbs/eno-17.jpg",
+          "alt": "Entrée des toilettes avec lavabos visibles"
+        }
+      ],
+      "tourStepId": "step-15"
+    },
+    {
+      "id": "toilettes-visiteurs",
+      "name": "Toilettes Visiteurs",
+      "category": "Sanitaires",
+      "zone": "services",
+      "status": "confirmed",
+      "shortDescription": "Sanitaires signalés « TOILETTES Visiteurs » situés dans un angle de couloir.",
+      "description": "Porte en bois identifiée par le panneau « TOILETTES Visiteurs », adjacente à la porte « Salle Technicienne de surface ».",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Angle de couloir à côté de la salle d'entretien",
+      "hours": null,
+      "hoursLabel": "Selon horaires d'ouverture",
+      "accessNote": "Adapté aux visiteurs et nouveaux étudiants selon la signalétique.",
+      "privacyNote": null,
+      "keywords": ["toilettes", "visiteurs", "wc", "sanitaires"],
+      "photos": [
+        {
+          "number": 22,
+          "web": "assets/media/photos/eno-22.jpg",
+          "thumb": "assets/media/thumbs/eno-22.jpg",
+          "alt": "Angle de couloir montrant les portes Salle Technicienne de surface et TOILETTES Visiteurs"
+        }
+      ],
+      "tourStepId": "step-15"
+    },
+    {
+      "id": "toilette-personnel",
+      "name": "Toilette Personnel",
+      "category": "Sanitaires",
+      "zone": "technique",
+      "status": "needs_validation",
+      "shortDescription": "Sanitaires signalés « TOILETTE PERSONNEL » (accès réservé à confirmer).",
+      "description": "Porte en bois dans un renfoncement portant le panneau « TOILETTE PERSONNEL ».",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « TOILETTE PERSONNEL »",
+      "hours": null,
+      "hoursLabel": "Réservé au personnel (à confirmer)",
+      "accessNote": "Accès a priori réservé au personnel ; ne pas diriger les visiteurs vers cette porte sans confirmation.",
+      "privacyNote": null,
+      "keywords": ["toilette", "personnel", "wc", "sanitaires"],
+      "photos": [
+        {
+          "number": 26,
+          "web": "assets/media/photos/eno-26.jpg",
+          "thumb": "assets/media/thumbs/eno-26.jpg",
+          "alt": "Porte portant le panneau TOILETTE PERSONNEL"
+        }
+      ],
+      "tourStepId": "step-16"
+    },
+    {
+      "id": "salle-serveur",
+      "name": "Salle Serveur",
+      "category": "Locaux techniques",
+      "zone": "technique",
+      "status": "needs_validation",
+      "shortDescription": "Local technique identifié « Salle Serveur » (accès restreint).",
+      "description": "Porte en bois portant le panneau « Salle Serveur ».",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « Salle Serveur »",
+      "hours": null,
+      "hoursLabel": "Accès strictement technique",
+      "accessNote": "Local technique non ouvert au public étudiant ; mentionné uniquement pour inventaire.",
+      "privacyNote": null,
+      "keywords": ["serveur", "technique", "réseau", "informatique", "local"],
+      "photos": [
+        {
+          "number": 20,
+          "web": "assets/media/photos/eno-20.jpg",
+          "thumb": "assets/media/thumbs/eno-20.jpg",
+          "alt": "Porte de la Salle Serveur"
+        }
+      ],
+      "tourStepId": "step-16"
+    },
+    {
+      "id": "magasin",
+      "name": "Magasin",
+      "category": "Locaux techniques",
+      "zone": "technique",
+      "status": "needs_validation",
+      "shortDescription": "Local logistique identifié « Magasin » à côté d'un couloir avec issue signalée.",
+      "description": "Porte en bois identifiée par le panneau « Magasin », proche d'un couloir doté d'une signalétique verte de sortie.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Panneau « Magasin »",
+      "hours": null,
+      "hoursLabel": "Accès administratif / logistique à confirmer",
+      "accessNote": "Usage logistique interne ; accès public à confirmer.",
+      "privacyNote": null,
+      "keywords": ["magasin", "stockage", "logistique", "matériel"],
+      "photos": [
+        {
+          "number": 18,
+          "web": "assets/media/photos/eno-18.jpg",
+          "thumb": "assets/media/thumbs/eno-18.jpg",
+          "alt": "Porte du local Magasin"
+        }
+      ],
+      "tourStepId": "step-16"
+    },
+    {
+      "id": "salle-technicienne-surface",
+      "name": "Salle Technicienne de surface",
+      "category": "Locaux techniques",
+      "zone": "technique",
+      "status": "needs_validation",
+      "shortDescription": "Local de service signalé « Salle Technicienne de surface ».",
+      "description": "Porte de service voisine des « TOILETTES Visiteurs », identifiée par le panneau « Salle Technicienne de surface ».",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "À côté des Toilettes Visiteurs",
+      "hours": null,
+      "hoursLabel": "Accès personnel de service",
+      "accessNote": "Local réservé au personnel d'entretien (à confirmer).",
+      "privacyNote": null,
+      "keywords": ["technicienne", "surface", "entretien", "service"],
+      "photos": [
+        {
+          "number": 22,
+          "web": "assets/media/photos/eno-22.jpg",
+          "thumb": "assets/media/thumbs/eno-22.jpg",
+          "alt": "Porte Salle Technicienne de surface à côté des Toilettes Visiteurs"
+        }
+      ],
+      "tourStepId": "step-16"
+    },
+    {
+      "id": "espace-polyvalent-attente",
+      "name": "Espace polyvalent / zone d'accueil (usage à confirmer)",
+      "category": "Accueil & orientation",
+      "zone": "accueil",
+      "status": "needs_validation",
+      "shortDescription": "Grande salle ouverte équipée de sièges métalliques d'attente et de tables de travail.",
+      "description": "Espace vaste combinant des banquettes d'attente métalliques et des tables avec chaises donnant sur une double porte vitrée.",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "Repère interne précis à confirmer",
+      "hours": null,
+      "hoursLabel": "Horaires et affectation exacte à confirmer",
+      "accessNote": "L'usage officiel de cet espace (permanence, accueil, espace étudiant) reste à faire valider par l'ENO.",
+      "privacyNote": "Visages des personnes présentes floutés sur les copies web.",
+      "keywords": ["attente", "espace", "tables", "chaises", "accueil", "à confirmer"],
+      "photos": [
+        {
+          "number": 15,
+          "web": "assets/media/photos/eno-15.jpg",
+          "thumb": "assets/media/thumbs/eno-15.jpg",
+          "alt": "Grande salle ouverte avec sièges d'attente et tables"
+        },
+        {
+          "number": 25,
+          "web": "assets/media/photos/eno-25.jpg",
+          "thumb": "assets/media/thumbs/eno-25.jpg",
+          "alt": "Zone d'attente et bureau de travail (personnes floutées)"
+        }
+      ],
+      "tourStepId": "step-04"
+    },
+    {
+      "id": "salle-bureau-a-identifier",
+      "name": "Salle / bureau à fonction non confirmée",
+      "category": "Administration",
+      "zone": "technique",
+      "status": "needs_validation",
+      "shortDescription": "Pièce avec tables et chaises sans panneau de fonction publique visible.",
+      "description": "Pièce équipée de tables et chaises derrière un encadrement noir ; seule une plaque nominative figurait au mur (masquée par confidentialité).",
+      "floor": null,
+      "floorLabel": "Étage à confirmer sur place",
+      "landmark": "À identifier officiellement",
+      "hours": null,
+      "hoursLabel": "À confirmer",
+      "accessNote": "Aucun nom de personne ni fonction officielle n'est publié sans autorisation écrite.",
+      "privacyNote": "Plaque nominative entièrement floutée sur la copie web.",
+      "keywords": ["bureau", "salle", "à confirmer", "à identifier"],
+      "photos": [
+        {
+          "number": 19,
+          "web": "assets/media/photos/eno-19.jpg",
+          "thumb": "assets/media/thumbs/eno-19.jpg",
+          "alt": "Salle équipée de tables et chaises avec plaque nominative floutée"
+        }
+      ],
+      "tourStepId": "step-16"
+    }
+  ],
+  "tourSteps": [
+    {
+      "id": "step-01",
+      "stepNumber": 1,
+      "title": "Approche et façade extérieure",
+      "subtitle": "Repérer le bâtiment blanc à plusieurs niveaux et sa clôture",
+      "placeId": "facade-exterieure",
+      "photo": "assets/media/photos/eno-01.jpg",
+      "thumb": "assets/media/thumbs/eno-01.jpg",
+      "alt": "Façade extérieure blanche de l'ENO de Keur Massar",
+      "caption": "Depuis la voie d'accès, l'ENO se reconnaît à sa façade blanche à plusieurs niveaux, sa grande verrière et sa clôture.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-02",
+      "stepNumber": 2,
+      "title": "Entrée principale vitrée",
+      "subtitle": "Franchir les doubles portes portant le panneau « Entrée »",
+      "placeId": "entree-principale",
+      "photo": "assets/media/photos/eno-03.jpg",
+      "thumb": "assets/media/thumbs/eno-03.jpg",
+      "alt": "Doubles portes vitrées de l'entrée principale",
+      "caption": "L'accès principal se fait par ces doubles portes vitrées marquées « Entrée ».",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-03",
+      "stepNumber": 3,
+      "title": "Hall Information et Orientation",
+      "subtitle": "Point de repère principal pour s'orienter dès l'arrivée",
+      "placeId": "information-orientation",
+      "photo": "assets/media/photos/eno-04.jpg",
+      "thumb": "assets/media/thumbs/eno-04.jpg",
+      "alt": "Hall Information et Orientation avec comptoir et bancs",
+      "caption": "Le mur du fond affiche « BIENVENUE – INFORMATION ET ORIENTATION » au-dessus du comptoir d'accueil.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-04",
+      "stepNumber": 4,
+      "title": "Espace d'attente",
+      "subtitle": "Banquettes métalliques à disposition des visiteurs et étudiants",
+      "placeId": "espace-attente",
+      "photo": "assets/media/photos/eno-21.jpg",
+      "thumb": "assets/media/thumbs/eno-21.jpg",
+      "alt": "Espace d'attente avec sièges métalliques",
+      "caption": "Des rangées de sièges métalliques permettent de patienter avant un rendez-vous ou un cours.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-05",
+      "stepNumber": 5,
+      "title": "Bureau Assistante Administrative",
+      "subtitle": "Service administratif identifié par sa signalétique",
+      "placeId": "bureau-assistante-administrative",
+      "photo": "assets/media/photos/eno-23.jpg",
+      "thumb": "assets/media/thumbs/eno-23.jpg",
+      "alt": "Porte du Bureau Assistante Administrative",
+      "caption": "Le panneau au-dessus de la porte indique clairement « Bureau Assistante Administrative » (plaque nominative floutée).",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-06",
+      "stepNumber": 6,
+      "title": "Bureau Administrateur",
+      "subtitle": "Direction administrative de l'ENO",
+      "placeId": "bureau-administrateur",
+      "photo": "assets/media/photos/eno-24.jpg",
+      "thumb": "assets/media/thumbs/eno-24.jpg",
+      "alt": "Porte du Bureau Administrateur",
+      "caption": "Signalétique claire « BUREAU ADMINISTRATEUR » au-dessus de la porte (plaque nominative floutée).",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-07",
+      "stepNumber": 7,
+      "title": "Bureau Responsable Pédagogique",
+      "subtitle": "Suivi pédagogique des étudiants",
+      "placeId": "bureau-responsable-pedagogique",
+      "photo": "assets/media/photos/eno-05.jpg",
+      "thumb": "assets/media/thumbs/eno-05.jpg",
+      "alt": "Porte du Bureau Responsable Pédagogique",
+      "caption": "Porte identifiée par le panneau « Bureau Responsable Pédagogique ».",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-08",
+      "stepNumber": 8,
+      "title": "Couloirs et circulations",
+      "subtitle": "Desserte des bureaux et salles derrière les cloisons vitrées",
+      "placeId": "couloirs",
+      "photo": "assets/media/photos/eno-09.jpg",
+      "thumb": "assets/media/thumbs/eno-09.jpg",
+      "alt": "Couloir intérieur avec cloison vitrée",
+      "caption": "Les circulations intérieures relient les différents espaces. L'ordre exact des portes reste à relever sur plan.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-09",
+      "stepNumber": 9,
+      "title": "Escalier intérieur",
+      "subtitle": "Accès entre les différents niveaux du bâtiment",
+      "placeId": "escalier",
+      "photo": "assets/media/photos/eno-14.jpg",
+      "thumb": "assets/media/thumbs/eno-14.jpg",
+      "alt": "Escalier intérieur carrelé avec rampe noire",
+      "caption": "L'escalier relie les niveaux intérieurs. Le nombre exact d'étages et leur affectation seront précisés après relevé terrain.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-10",
+      "stepNumber": 10,
+      "title": "Amphithéâtre",
+      "subtitle": "Salle avec estrade pour cours et regroupements",
+      "placeId": "amphitheatre",
+      "photo": "assets/media/photos/eno-12.jpg",
+      "thumb": "assets/media/thumbs/eno-12.jpg",
+      "alt": "Double porte de l'Amphithéâtre avec guirlande Bienvenue",
+      "caption": "L'Amphithéâtre est signalé au-dessus d'une double porte en bois donnant sur une estrade.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-11",
+      "stepNumber": 11,
+      "title": "Grande salle de cours",
+      "subtitle": "Tables-bancs et équipement de projection",
+      "placeId": "salle-de-cours",
+      "photo": "assets/media/photos/eno-07.jpg",
+      "thumb": "assets/media/thumbs/eno-07.jpg",
+      "alt": "Grande salle de cours équipée de tables et chaises",
+      "caption": "Salle équipée de nombreuses places assises, fenêtres et surface de projection.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-12",
+      "stepNumber": 12,
+      "title": "Espaces Open Speace A & B",
+      "subtitle": "Salles équipées de postes informatiques (accès à confirmer)",
+      "placeId": "open-speace-b",
+      "photo": "assets/media/photos/eno-16.jpg",
+      "thumb": "assets/media/thumbs/eno-16.jpg",
+      "alt": "Porte vitrée de la salle Open Speace B",
+      "caption": "Les portes « OPEN SPEACE A » et « OPEN SPEACE B » donnent sur des postes informatiques. Conditions d'accès à confirmer.",
+      "status": "needs_validation"
+    },
+    {
+      "id": "step-13",
+      "stepNumber": 13,
+      "title": "Salle de Vidéo Conférence",
+      "subtitle": "Salle vitrée pour visioconférences et réunions",
+      "placeId": "salle-videoconference",
+      "photo": "assets/media/photos/eno-27.jpg",
+      "thumb": "assets/media/thumbs/eno-27.jpg",
+      "alt": "Entrée vitrée de la Salle de Vidéo Conférence",
+      "caption": "Double porte vitrée identifiée « Salle de Vidéo Conférence », avec grande table en U à l'intérieur.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-14",
+      "stepNumber": 14,
+      "title": "Cafétéria",
+      "subtitle": "Espace lumineux de pause et de convivialité",
+      "placeId": "cafeteria",
+      "photo": "assets/media/photos/eno-30.jpg",
+      "thumb": "assets/media/thumbs/eno-30.jpg",
+      "alt": "Intérieur de la Cafétéria avec tables et chaises blanches",
+      "caption": "La Cafétéria offre un espace vitré très lumineux équipé de tables rondes et de chaises.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-15",
+      "stepNumber": 15,
+      "title": "Toilettes et Toilettes Visiteurs",
+      "subtitle": "Sanitaires repérés sur le site",
+      "placeId": "toilettes",
+      "photo": "assets/media/photos/eno-13.jpg",
+      "thumb": "assets/media/thumbs/eno-13.jpg",
+      "alt": "Porte des Toilettes",
+      "caption": "Plusieurs blocs sanitaires sont identifiés (« TOILETTES » et « TOILETTES Visiteurs »). Leur étage exact reste à confirmer.",
+      "status": "confirmed"
+    },
+    {
+      "id": "step-16",
+      "stepNumber": 16,
+      "title": "Locaux techniques et espaces à confirmer",
+      "subtitle": "Salle Serveur, Magasin, entretien, Toilette Personnel",
+      "placeId": "salle-serveur",
+      "photo": "assets/media/photos/eno-20.jpg",
+      "thumb": "assets/media/thumbs/eno-20.jpg",
+      "alt": "Porte de la Salle Serveur",
+      "caption": "Ces locaux techniques ou à accès restreint sont répertoriés avec mention « à confirmer » avant publication définitive.",
+      "status": "needs_validation"
+    }
+  ],
+  "allPhotos": [
+    { "number": 1, "label": "Façade extérieure et clôture", "web": "assets/media/photos/eno-01.jpg", "thumb": "assets/media/thumbs/eno-01.jpg", "placeId": "facade-exterieure", "status": "confirmed" },
+    { "number": 2, "label": "Façade principale et verrière", "web": "assets/media/photos/eno-02.jpg", "thumb": "assets/media/thumbs/eno-02.jpg", "placeId": "facade-exterieure", "status": "confirmed" },
+    { "number": 3, "label": "Entrée principale vitrée", "web": "assets/media/photos/eno-03.jpg", "thumb": "assets/media/thumbs/eno-03.jpg", "placeId": "entree-principale", "status": "confirmed" },
+    { "number": 4, "label": "Hall Information et Orientation", "web": "assets/media/photos/eno-04.jpg", "thumb": "assets/media/thumbs/eno-04.jpg", "placeId": "information-orientation", "status": "confirmed" },
+    { "number": 5, "label": "Bureau Responsable Pédagogique", "web": "assets/media/photos/eno-05.jpg", "thumb": "assets/media/thumbs/eno-05.jpg", "placeId": "bureau-responsable-pedagogique", "status": "confirmed" },
+    { "number": 6, "label": "Cour et accès extérieur", "web": "assets/media/photos/eno-06.jpg", "thumb": "assets/media/thumbs/eno-06.jpg", "placeId": "facade-exterieure", "status": "confirmed" },
+    { "number": 7, "label": "Grande salle de cours", "web": "assets/media/photos/eno-07.jpg", "thumb": "assets/media/thumbs/eno-07.jpg", "placeId": "salle-de-cours", "status": "confirmed" },
+    { "number": 8, "label": "Hall et cloison vitrée", "web": "assets/media/photos/eno-08.jpg", "thumb": "assets/media/thumbs/eno-08.jpg", "placeId": "couloirs", "status": "confirmed" },
+    { "number": 9, "label": "Couloir intérieur", "web": "assets/media/photos/eno-09.jpg", "thumb": "assets/media/thumbs/eno-09.jpg", "placeId": "couloirs", "status": "confirmed" },
+    { "number": 10, "label": "Porte Open Speace A", "web": "assets/media/photos/eno-10.jpg", "thumb": "assets/media/thumbs/eno-10.jpg", "placeId": "open-speace-a", "status": "needs_validation" },
+    { "number": 11, "label": "Salle équipée de postes informatiques", "web": "assets/media/photos/eno-11.jpg", "thumb": "assets/media/thumbs/eno-11.jpg", "placeId": "open-speace-b", "status": "needs_validation" },
+    { "number": 12, "label": "Entrée Amphithéâtre", "web": "assets/media/photos/eno-12.jpg", "thumb": "assets/media/thumbs/eno-12.jpg", "placeId": "amphitheatre", "status": "confirmed" },
+    { "number": 13, "label": "Panneau Toilettes", "web": "assets/media/photos/eno-13.jpg", "thumb": "assets/media/thumbs/eno-13.jpg", "placeId": "toilettes", "status": "confirmed" },
+    { "number": 14, "label": "Escalier intérieur", "web": "assets/media/photos/eno-14.jpg", "thumb": "assets/media/thumbs/eno-14.jpg", "placeId": "escalier", "status": "confirmed" },
+    { "number": 15, "label": "Espace polyvalent / attente", "web": "assets/media/photos/eno-15.jpg", "thumb": "assets/media/thumbs/eno-15.jpg", "placeId": "espace-polyvalent-attente", "status": "needs_validation" },
+    { "number": 16, "label": "Porte Open Speace B", "web": "assets/media/photos/eno-16.jpg", "thumb": "assets/media/thumbs/eno-16.jpg", "placeId": "open-speace-b", "status": "needs_validation" },
+    { "number": 17, "label": "Toilettes (lavabos)", "web": "assets/media/photos/eno-17.jpg", "thumb": "assets/media/thumbs/eno-17.jpg", "placeId": "toilettes", "status": "confirmed" },
+    { "number": 18, "label": "Porte Magasin", "web": "assets/media/photos/eno-18.jpg", "thumb": "assets/media/thumbs/eno-18.jpg", "placeId": "magasin", "status": "needs_validation" },
+    { "number": 19, "label": "Salle sans libellé public (plaque masquée)", "web": "assets/media/photos/eno-19.jpg", "thumb": "assets/media/thumbs/eno-19.jpg", "placeId": "salle-bureau-a-identifier", "status": "needs_validation" },
+    { "number": 20, "label": "Porte Salle Serveur", "web": "assets/media/photos/eno-20.jpg", "thumb": "assets/media/thumbs/eno-20.jpg", "placeId": "salle-serveur", "status": "needs_validation" },
+    { "number": 21, "label": "Espace d'attente (sièges métalliques)", "web": "assets/media/photos/eno-21.jpg", "thumb": "assets/media/thumbs/eno-21.jpg", "placeId": "espace-attente", "status": "confirmed" },
+    { "number": 22, "label": "Salle Technicienne de surface & Toilettes Visiteurs", "web": "assets/media/photos/eno-22.jpg", "thumb": "assets/media/thumbs/eno-22.jpg", "placeId": "toilettes-visiteurs", "status": "confirmed" },
+    { "number": 23, "label": "Bureau Assistante Administrative", "web": "assets/media/photos/eno-23.jpg", "thumb": "assets/media/thumbs/eno-23.jpg", "placeId": "bureau-assistante-administrative", "status": "confirmed" },
+    { "number": 24, "label": "Bureau Administrateur", "web": "assets/media/photos/eno-24.jpg", "thumb": "assets/media/thumbs/eno-24.jpg", "placeId": "bureau-administrateur", "status": "confirmed" },
+    { "number": 25, "label": "Zone d'attente et tables", "web": "assets/media/photos/eno-25.jpg", "thumb": "assets/media/thumbs/eno-25.jpg", "placeId": "espace-polyvalent-attente", "status": "needs_validation" },
+    { "number": 26, "label": "Porte Toilette Personnel", "web": "assets/media/photos/eno-26.jpg", "thumb": "assets/media/thumbs/eno-26.jpg", "placeId": "toilette-personnel", "status": "needs_validation" },
+    { "number": 27, "label": "Salle de Vidéo Conférence", "web": "assets/media/photos/eno-27.jpg", "thumb": "assets/media/thumbs/eno-27.jpg", "placeId": "salle-videoconference", "status": "confirmed" },
+    { "number": 28, "label": "Entrée Cafétéria", "web": "assets/media/photos/eno-28.jpg", "thumb": "assets/media/thumbs/eno-28.jpg", "placeId": "cafeteria", "status": "confirmed" },
+    { "number": 29, "label": "Vue extérieure depuis baie vitrée", "web": "assets/media/photos/eno-29.jpg", "thumb": "assets/media/thumbs/eno-29.jpg", "placeId": "cafeteria", "status": "confirmed" },
+    { "number": 30, "label": "Intérieur de la Cafétéria", "web": "assets/media/photos/eno-30.jpg", "thumb": "assets/media/thumbs/eno-30.jpg", "placeId": "cafeteria", "status": "confirmed" }
+  ],
+  "fieldVerificationChecklist": [
+    { "id": "gps", "title": "Coordonnées GPS exactes de l'entrée principale", "detail": "Relever la latitude et longitude exactes devant l'entrée vitrée et les renseigner dans assets/js/config.js.", "priority": "Critique" },
+    { "id": "names", "title": "Noms officiels et fonctions de chaque salle/bureau", "detail": "Confirmer notamment Open Speace A/B, salle photo 19 et l'usage de l'espace polyvalent (photos 15/25).", "priority": "Haute" },
+    { "id": "floors", "title": "Croquis par étage (RDC, R+1, etc.) et escaliers", "detail": "Relever le nombre de niveaux et attribuer chaque salle à son étage exact avant de valider le plan.", "priority": "Haute" },
+    { "id": "circulation", "title": "Ordre réel de circulation et connexions", "detail": "Noter l'ordre des portes dans chaque couloir et les accès PMR.", "priority": "Moyenne" },
+    { "id": "landmarks", "title": "Repères extérieurs utiles depuis les transports", "detail": "Arrêts de bus, car rapides, routes principales ou repères visuels à proximité immédiate.", "priority": "Haute" },
+    { "id": "panoramas", "title": "Panoramas 360° (phase ultérieure)", "detail": "Capturer de vrais panoramas équirectangulaires pour une future intégration Marzipano.", "priority": "Évolution" },
+    { "id": "authorization", "title": "Autorisation officielle de publication", "detail": "Validation écrite d'un responsable de l'ENO pour la diffusion des photos, horaires et éventuels noms.", "priority": "Critique" }
+  ]
+}
