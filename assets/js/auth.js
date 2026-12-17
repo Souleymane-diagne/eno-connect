@@ -179,7 +179,10 @@
 
           if (signRes.error) {
             var rawMsg = String(signRes.error.message || "").toLowerCase();
-            if (rawMsg.indexOf("rate limit") !== -1 || rawMsg.indexOf("email") !== -1 && rawMsg.indexOf("limit") !== -1) {
+            if (rawMsg.indexOf("database error saving new user") !== -1) {
+              throw new Error("Erreur SQL lors de l'enregistrement du profil. Exécutez supabase/03_fix_new_user_trigger.sql dans Supabase SQL Editor (souvent dû à un identifiant déjà pris).");
+            }
+            if (rawMsg.indexOf("rate limit") !== -1 || (rawMsg.indexOf("email") !== -1 && rawMsg.indexOf("limit") !== -1)) {
               throw new Error("Quota d'envoi d'e-mails Supabase atteint. Désactivez « Confirm email » dans Supabase (Authentication → Providers → Email) pour activer la connexion directe sans e-mail.");
             }
             throw signRes.error;

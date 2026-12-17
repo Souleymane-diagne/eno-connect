@@ -918,13 +918,22 @@
 
       try {
         var fullName = qs("staff-fullname").value.trim();
-        var username = qs("staff-username").value.trim().toLowerCase();
+        var username = qs("staff-username").value.trim().toLowerCase().replace(/\s+/g, ".");
         var role = qs("staff-role").value;
         var email = qs("staff-email").value.trim().toLowerCase();
         var password = qs("staff-password").value;
         var bio = qs("staff-bio").value.trim();
 
+        // Vérifier d'abord si l'identifiant est déjà utilisé par un autre email
+        if (username) {
+          var existingByUser = await state.sb.rpc("resolve_login_email", { p_identifier: username });
+          if (existingByUser.data && existingByUser.data.toLowerCase() !== email) {
+            throw new Error("L'identifiant « " + username + " » est déjà pris par un autre compte. Choisissez un autre identifiant.");
+          }
+        }
+
         var createdViaEdge = false;
+        var promotedExisting = false;
 
         // 1. Tenter l'Edge Function si déployée (confirme l'email immédiatement côté serveur)
         try {
@@ -946,20 +955,40 @@
             password: password,
             options: { data: { full_name: fullName, username: username } }
           });
-          if (signRes.error || !signRes.data || !signRes.data.user) {
-            throw new Error((signRes.error && signRes.error.message) || "Impossible de créer l'utilisateur Auth.");
-          }
 
-          var rpcRes = await state.sb.rpc("admin_provision_staff_profile", {
-            p_user_id: signRes.data.user.id,
-            p_email: email,
-            p_full_name: fullName,
-            p_username: username,
-            p_role: role,
-            p_bio: bio || null,
-            p_specialties: bio ? [bio] : []
-          });
-          if (rpcRes.error) throw rpcRes.error;
+          if (signRes.error) {
+            var errMsg = String(signRes.error.message || "");
+            if (errMsg.toLowerCase().indexOf("already registered") !== -1) {
+              // Le compte existe déjà dans auth.users : lui attribuer directement le rôle demandé
+              var promRes = await state.sb.rpc("admin_promote_by_email", {
+                p_email: email,
+                p_full_name: fullName,
+                p_username: username,
+                p_role: role,
+                p_bio: bio || null
+              });
+              if (promRes.error) throw promRes.error;
+              promotedExisting = true;
+            } else if (errMsg.toLowerCase().indexOf("database error saving new user") !== -1) {
+              throw new Error("Erreur trigger SQL Supabase (Database error saving new user). Exécutez le script supabase/03_fix_new_user_trigger.sql dans votre SQL Editor Supabase puis réessayez.");
+            } else {
+              throw signRes.error;
+            }
+          } else {
+            if (!signRes.data || !signRes.data.user) {
+              throw new Error("Impossible de créer l'utilisateur Auth.");
+            }
+            var rpcRes = await state.sb.rpc("admin_provision_staff_profile", {
+              p_user_id: signRes.data.user.id,
+              p_email: email,
+              p_full_name: fullName,
+              p_username: username,
+              p_role: role,
+              p_bio: bio || null,
+              p_specialties: bio ? [bio] : []
+            });
+            if (rpcRes.error) throw rpcRes.error;
+          }
         }
 
         var credSummary =
@@ -968,8 +997,7 @@
           "Rôle : " + role + "\n" +
           "Identifiant : " + username + "\n" +
           "Email : " + email + "\n" +
-          "Mot de passe : " + password +
-          (createdViaEdge ? "" : "\n(Note : si la confirmation e-mail est active dans Supabase Auth, le destinataire doit cliquer sur le lien reçu par mail.)");
+          (promotedExisting ? "(Compte existant promu — le mot de passe précédent est conservé.)" : "Mot de passe : " + password);
 
         qs("created-credentials-text").textContent = credSummary;
         qs("created-credentials-card").classList.remove("hidden");

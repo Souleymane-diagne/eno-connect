@@ -285,18 +285,36 @@ AS $$
 DECLARE
   v_is_founder boolean;
   v_role text;
+  v_email text;
   v_full_name text;
   v_username text;
 BEGIN
-  v_is_founder := lower(coalesce(NEW.email, '')) = 'souleymanediagne740@gmail.com';
+  v_email := nullif(lower(trim(coalesce(NEW.email, ''))), '');
+  v_is_founder := (v_email = 'souleymanediagne740@gmail.com');
   v_role := CASE WHEN v_is_founder THEN 'admin' ELSE 'student' END;
-  v_full_name := coalesce(nullif(NEW.raw_user_meta_data ->> 'full_name', ''), split_part(coalesce(NEW.email, 'etudiant'), '@', 1));
-  v_username := nullif(trim(coalesce(NEW.raw_user_meta_data ->> 'username', '')), '');
+  v_full_name := coalesce(
+    nullif(trim(coalesce(NEW.raw_user_meta_data ->> 'full_name', '')), ''),
+    split_part(coalesce(v_email, 'etudiant'), '@', 1)
+  );
+  v_username := nullif(lower(trim(coalesce(NEW.raw_user_meta_data ->> 'username', ''))), '');
+
+  -- Éviter tout crash unique_violation si l'identifiant est déjà utilisé par un autre compte
+  IF v_username IS NOT NULL AND EXISTS (
+    SELECT 1 FROM public.profiles WHERE lower(username) = v_username AND id <> NEW.id
+  ) THEN
+    v_username := v_username || '_' || substr(replace(NEW.id::text, '-', ''), 1, 4);
+  END IF;
+
+  -- Nettoyer un éventuel profil orphelin ayant le même email avec un ancien id
+  IF v_email IS NOT NULL THEN
+    DELETE FROM public.profiles WHERE lower(email) = v_email AND id <> NEW.id;
+  END IF;
 
   INSERT INTO public.profiles (id, email, username, full_name, role, is_super_admin)
-  VALUES (NEW.id, NEW.email, v_username, v_full_name, v_role, v_is_founder)
+  VALUES (NEW.id, v_email, v_username, v_full_name, v_role, v_is_founder)
   ON CONFLICT (id) DO UPDATE
-    SET email = EXCLUDED.email,
+    SET email = COALESCE(EXCLUDED.email, public.profiles.email),
+        full_name = COALESCE(NULLIF(EXCLUDED.full_name, ''), public.profiles.full_name),
         is_super_admin = public.profiles.is_super_admin OR EXCLUDED.is_super_admin;
 
   INSERT INTO public.student_details (user_id, filiere, niveau, commune_origine)
@@ -309,6 +327,10 @@ BEGIN
   ON CONFLICT (user_id) DO NOTHING;
 
   RETURN NEW;
+EXCEPTION
+  WHEN OTHERS THEN
+    RAISE WARNING 'handle_new_user warning for %: %', NEW.id, SQLERRM;
+    RETURN NEW;
 END;
 $$;
 
