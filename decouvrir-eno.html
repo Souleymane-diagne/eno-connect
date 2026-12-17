@@ -30,38 +30,43 @@
   </div>
 
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 font-bold text-[#10243B] text-lg tracking-tight">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#10243B] text-white text-sm font-extrabold">EC</span>
+      <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-[#10243B] text-lg tracking-tight">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#10243B] text-white text-xs font-extrabold">EC</span>
         <span>ENO <span class="text-[#0D9488]">CONNECT</span></span>
       </a>
 
-      <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#10243B] hover:bg-slate-100" aria-controls="mobile-nav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+      <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-[#10243B] hover:bg-slate-100" aria-controls="mobile-nav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
       </button>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-700" aria-label="Navigation principale">
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600" aria-label="Navigation principale">
         <a href="index.html" class="hover:text-[#0D9488] transition-colors">Accueil</a>
+        <a href="decouvrir-eno.html" class="text-[#172033] font-semibold" aria-current="page">Découvrir l'ENO</a>
         <a href="#localisation" class="hover:text-[#0D9488] transition-colors">Localisation</a>
         <a href="#visite" class="hover:text-[#0D9488] transition-colors">Visite guidée</a>
-        <a href="#plan" class="hover:text-[#0D9488] transition-colors">Plan provisoire</a>
-        <a href="#recherche" class="hover:text-[#0D9488] transition-colors">Rechercher</a>
-        <button type="button" id="open-report-header-btn" class="inline-flex items-center gap-1.5 border border-slate-300 hover:border-[#0D9488] text-[#10243B] px-3 py-1.5 rounded-lg transition-colors">
+        <a href="#plan" class="hover:text-[#0D9488] transition-colors">Plan</a>
+        <a href="#recherche" class="hover:text-[#0D9488] transition-colors">Services</a>
+        <a href="espace.html#parrainage" class="hover:text-[#0D9488] transition-colors">Parrainage</a>
+        <a href="connexion.html" data-auth-guest class="hover:text-[#0D9488] transition-colors">Connexion</a>
+        <a href="espace.html" data-auth-user class="hidden text-[#0D9488] font-semibold" data-auth-name>Mon espace</a>
+        <button type="button" id="open-report-header-btn" class="inline-flex items-center gap-1.5 border border-slate-300 hover:border-[#0D9488] text-[#10243B] px-3 py-1.5 rounded-xl transition-colors">
           Signaler une erreur
         </button>
       </nav>
     </div>
 
-    <nav id="mobile-nav" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium" aria-label="Navigation mobile">
+    <nav id="mobile-nav" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium" aria-label="Navigation mobile">
       <a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-slate-100">Accueil</a>
       <a href="#localisation" class="block py-2 px-3 rounded-lg hover:bg-slate-100">1. Localisation &amp; accès</a>
       <a href="#visite" class="block py-2 px-3 rounded-lg hover:bg-slate-100">2. Visite photographique guidée</a>
       <a href="#plan" class="block py-2 px-3 rounded-lg hover:bg-slate-100">3. Plan provisoire non validé</a>
       <a href="#recherche" class="block py-2 px-3 rounded-lg hover:bg-slate-100">4. Recherche &amp; fiches lieux</a>
       <a href="#verification" class="block py-2 px-3 rounded-lg hover:bg-slate-100">5. À vérifier sur place</a>
+      <a href="espace.html" class="block py-2 px-3 rounded-lg bg-[#0D9488] text-white text-center font-semibold">Mon espace / Parrainage</a>
     </nav>
   </header>
 
@@ -385,7 +390,7 @@
 
   <!-- MODALE FICHE DE LIEU -->
   <div id="place-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/70 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="modal-place-title" hidden>
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+    <div class="modal-panel bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-4 z-10">
         <div>
           <span id="modal-place-category" class="text-xs font-bold uppercase tracking-wider text-[#0D9488]"></span>
@@ -444,7 +449,7 @@
 
   <!-- MODALE SIGNALEMENT INFORMATION INCORRECTE -->
   <div id="report-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/70 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="report-modal-title" hidden>
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+    <div class="modal-panel bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="border-b border-slate-200 px-5 py-4 flex items-center justify-between">
         <h3 id="report-modal-title" class="text-lg font-extrabold text-[#10243B]">Signaler une information incorrecte</h3>
         <button id="close-report-modal-btn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Fermer la fenêtre de signalement">✕</button>
@@ -491,7 +496,10 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/ui.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

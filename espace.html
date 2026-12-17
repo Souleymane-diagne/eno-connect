@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Espace — ENO CONNECT</title>
+  <meta name="description" content="Espace personnel ENO CONNECT : demandes d'accompagnement, parrainage, messagerie temps réel, pièces jointes privées et administration.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-[#F1F5F9] text-[#172033] min-h-screen flex flex-col page-enter">
+  <!-- Bandeau indépendance -->
+  <div class="bg-[#10243B] text-slate-200 text-xs py-2 px-4 text-center border-b border-white/10">
+    <span>Initiative étudiante indépendante — <strong>ENO CONNECT</strong> n'est pas un service officiel de l'UN-CHK.</span>
+  </div>
+
+  <!-- Barre supérieure -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-[#10243B] text-lg tracking-tight">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#10243B] text-white text-xs font-extrabold">EC</span>
+          <span>ENO <span class="text-[#0D9488]">CONNECT</span></span>
+        </a>
+        <span id="workspace-role-badge" class="hidden sm:inline-flex items-center text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-[#10243B]"></span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="decouvrir-eno.html" class="hidden md:inline-flex text-sm font-medium text-[#64748B] hover:text-[#0D9488]">Découvrir l'ENO</a>
+
+        <!-- Cloche Notifications Realtime -->
+        <div class="relative">
+          <button id="notif-bell-btn" type="button" class="relative p-2 rounded-xl border border-slate-200 hover:border-[#0D9488] text-[#10243B]" aria-label="Notifications" aria-expanded="false">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span id="notif-unread-count" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#0D9488] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 max-w-[90vw] bg-white rounded-2xl border border-slate-200 shadow-xl p-4 z-40 space-y-3">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-sm text-[#10243B]">Notifications</p>
+              <button id="mark-all-notifs-btn" type="button" class="text-xs font-semibold text-[#0D9488] hover:underline">Tout marquer lu</button>
+            </div>
+            <div id="notif-list" class="max-h-64 overflow-y-auto space-y-2 text-xs text-[#64748B]">
+              <p>Aucune notification pour le moment.</p>
+            </div>
+          </div>
+        </div>
+
+        <button id="logout-btn" type="button" class="hidden text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-slate-300 hover:border-red-400 hover:text-red-700 text-[#172033]">
+          Déconnexion
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- État chargement Skeleton -->
+  <section id="workspace-skeleton" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div class="skeleton h-24 w-full"></div>
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="skeleton h-28"></div>
+      <div class="skeleton h-28"></div>
+      <div class="skeleton h-28"></div>
+    </div>
+    <div class="skeleton h-64 w-full"></div>
+  </section>
+
+  <!-- État non connecté -->
+  <section id="workspace-guest" class="hidden flex-1 max-w-xl w-full mx-auto px-4 py-16 flex items-center">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center space-y-5 w-full">
+      <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-teal-50 text-[#0D9488] font-extrabold text-lg">EC</span>
+      <h1 class="text-2xl font-extrabold text-[#10243B]">Connectez-vous à votre espace ENO CONNECT</h1>
+      <p class="text-sm text-[#64748B]">
+        Pour déposer une demande d'aide, choisir un parrain, accéder à la messagerie temps réel ou gérer votre profil, connectez-vous avec votre compte étudiant, correspondant ou administrateur.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+        <a href="connexion.html" class="eno-btn px-5 py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold">Se connecter</a>
+        <a href="connexion.html?mode=signup" class="eno-btn px-5 py-3 rounded-xl bg-[#10243B] hover:bg-slate-800 text-white text-sm font-semibold">Créer un compte</a>
+      </div>
+      <p class="text-xs text-[#64748B]">
+        Vous voulez juste repérer le campus ? <a href="decouvrir-eno.html" class="text-[#0D9488] font-semibold underline">Ouvrir Découvrir l'ENO</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Alerte schéma SQL si tables absentes -->
+  <div id="sql-warning-banner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6">
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-950 space-y-1">
+      <p class="font-bold">Base PostgreSQL Supabase non encore initialisée</p>
+      <p class="text-xs">Exécutez les scripts <code>supabase/01_schema_and_rls.sql</code> et <code>supabase/02_storage_and_realtime.sql</code> dans le SQL Editor de votre projet Supabase pour activer toutes les tables, le RLS, le Storage privé et Realtime.</p>
+    </div>
+  </div>
+
+  <!-- Contenu principal connecté -->
+  <main id="workspace-app" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <!-- Barre onglets workspace -->
+    <nav class="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap gap-1.5 shadow-sm" role="tablist" aria-label="Sections de l'espace">
+      <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#10243B] text-white" data-tab="overview">Tableau de bord</button>
+      <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="requests">Demandes d'aide</button>
+      <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="parrainage">Parrainage</button>
+      <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="messages">Messagerie</button>
+      <button type="button" class="ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="profile">Profil &amp; Photo</button>
+      <button id="admin-tab-btn" type="button" class="hidden ws-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#64748B] hover:bg-slate-100" data-tab="admin">Super Admin &amp; Correspondants</button>
+    </nav>
+
+    <!-- TAB 1: TABLEAU DE BORD -->
+    <section id="panel-overview" class="tab-panel space-y-6">
+      <div class="bg-[#10243B] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <img id="overview-avatar" src="assets/media/thumbs/eno-01.jpg" alt="Avatar utilisateur" class="w-16 h-16 rounded-2xl object-cover border-2 border-[#0D9488] bg-slate-800">
+          <div class="space-y-1">
+            <p class="text-xs uppercase tracking-wider text-teal-300 font-semibold">Bienvenue sur ENO CONNECT</p>
+            <h1 id="overview-fullname" class="text-xl sm:text-2xl font-extrabold">Chargement...</h1>
+            <p id="overview-subtitle" class="text-xs sm:text-sm text-slate-300"></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" data-goto-tab="requests" class="eno-btn px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-semibold">+ Nouvelle demande</button>
+          <a href="decouvrir-eno.html" class="eno-btn px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold">Découvrir l'ENO</a>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <p class="text-xs font-semibold text-[#64748B]">Mes demandes / dossiers</p>
+          <p id="kpi-requests" class="text-3xl font-extrabold text-[#10243B] mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <p class="text-xs font-semibold text-[#64748B]">Parrainages actifs / en attente</p>
+          <p id="kpi-mentorships" class="text-3xl font-extrabold text-[#0D9488] mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <p class="text-xs font-semibold text-[#64748B]">Conversations</p>
+          <p id="kpi-conversations" class="text-3xl font-extrabold text-[#10243B] mt-1">0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DEMANDES D'AIDE -->
+    <section id="panel-requests" class="hidden tab-panel grid lg:grid-cols-12 gap-6 items-start">
+      <form id="new-request-form" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-[#10243B]">Déposer une demande d'aide</h2>
+        <div>
+          <label for="req-category" class="block text-xs font-semibold mb-1">Catégorie</label>
+          <select id="req-category" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white"></select>
+        </div>
+        <div>
+          <label for="req-title" class="block text-xs font-semibold mb-1">Objet de la demande</label>
+          <input id="req-title" type="text" required placeholder="Ex. Besoin d'aide pour trouver la salle..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+        </div>
+        <div>
+          <label for="req-description" class="block text-xs font-semibold mb-1">Description détaillée</label>
+          <textarea id="req-description" rows="4" required placeholder="Expliquez votre besoin..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="req-priority" class="block text-xs font-semibold mb-1">Priorité</label>
+            <select id="req-priority" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+              <option value="normal">Normale</option>
+              <option value="low">Faible</option>
+              <option value="high">Haute</option>
+              <option value="urgent">Urgente</option>
+            </select>
+          </div>
+          <div>
+            <label for="req-location" class="block text-xs font-semibold mb-1">Lieu ENO (optionnel)</label>
+            <input id="req-location" type="text" placeholder="Ex. Accueil, Open Speace B" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+          </div>
+        </div>
+        <div>
+          <label for="req-attachment" class="block text-xs font-semibold mb-1">Pièce jointe privée (PDF / image, max 10 Mo)</label>
+          <input id="req-attachment" type="file" accept=".pdf,image/jpeg,image/png,image/webp" class="w-full text-xs text-[#64748B]">
+          <p class="text-[11px] text-[#64748B] mt-1">Stockée dans Supabase Storage privé (jamais sur Cloudinary public).</p>
+        </div>
+        <button id="req-submit-btn" type="submit" class="eno-btn w-full bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold py-2.5 rounded-xl text-sm">
+          Envoyer la demande
+        </button>
+      </form>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold text-[#10243B]">Suivi des demandes</h2>
+          <button id="refresh-requests-btn" type="button" class="text-xs font-semibold text-[#0D9488] hover:underline">Actualiser</button>
+        </div>
+        <div id="requests-list" class="space-y-3 text-sm text-[#64748B]"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PARRAINAGE -->
+    <section id="panel-parrainage" class="hidden tab-panel space-y-6">
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h2 class="text-lg font-extrabold text-[#10243B]">Parrains disponibles à l'ENO</h2>
+          <div id="mentors-list" class="grid sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h2 class="text-lg font-extrabold text-[#10243B]">Mes parrainages</h2>
+            <div id="mentorships-list" class="space-y-3 text-sm"></div>
+          </div>
+
+          <form id="mentor-profile-form" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+            <h3 class="text-base font-extrabold text-[#10243B]">Ma fiche Parrain</h3>
+            <div>
+              <label for="mentor-specialties" class="block text-xs font-semibold mb-1">Spécialités (séparées par virgule)</label>
+              <input id="mentor-specialties" type="text" placeholder="Ex. Algorithmique, Mathématiques, Méthodologie" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="mentor-filiere" class="block text-xs font-semibold mb-1">Filière</label>
+              <input id="mentor-filiere" type="text" placeholder="Ex. IDA / MIC" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="mentor-bio" class="block text-xs font-semibold mb-1">Présentation</label>
+              <textarea id="mentor-bio" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+            <button type="submit" class="eno-btn w-full bg-[#10243B] text-white font-semibold py-2.5 rounded-xl text-sm">Mettre à jour ma fiche parrain</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MESSAGERIE REALTIME -->
+    <section id="panel-messages" class="hidden tab-panel grid lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-[#10243B]">Conversations</h2>
+          <span class="text-[11px] font-semibold text-[#0D9488]">Temps réel</span>
+        </div>
+
+        <form id="new-conversation-form" class="space-y-2 border-b border-slate-100 pb-4">
+          <label for="conv-target-user" class="block text-xs font-semibold text-[#64748B]">Contacter un correspondant / parrain</label>
+          <div class="flex gap-2">
+            <select id="conv-target-user" class="flex-1 rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white"></select>
+            <button type="submit" class="px-3 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold">Ouvrir</button>
+          </div>
+        </form>
+
+        <div id="conversations-list" class="space-y-2 text-sm"></div>
+      </div>
+
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col h-[520px]">
+        <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+          <h3 id="active-conv-title" class="font-bold text-[#10243B] text-sm sm:text-base">Sélectionnez une conversation</h3>
+          <span id="realtime-status-dot" class="inline-flex items-center gap-1.5 text-[11px] text-[#64748B]">
+            <span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>
+            Realtime prêt
+          </span>
+        </div>
+
+        <div id="messages-thread" class="flex-1 overflow-y-auto py-4 space-y-3 text-sm"></div>
+
+        <form id="send-message-form" class="border-t border-slate-200 pt-3 flex gap-2">
+          <input id="chat-message-input" type="text" placeholder="Écrivez votre message..." disabled class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm disabled:bg-slate-100">
+          <button id="chat-send-btn" type="submit" disabled class="px-5 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-50 text-white text-sm font-semibold">Envoyer</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: PROFIL & COMPRESSION CLOUDINARY -->
+    <section id="panel-profile" class="hidden tab-panel grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Uploader intelligent Cloudinary -->
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-lg font-extrabold text-[#10243B]">Photo de profil &amp; Compression intelligente</h2>
+          <p class="text-xs text-[#64748B]">
+            Compression automatique WebP dans le navigateur si &gt; 500 Ko avant envoi vers Cloudinary (<code>ENO-connect</code>). Les PDF et vidéos sont refusés ici.
+          </p>
+        </div>
+
+        <div>
+          <label for="upload-preset-mode" class="block text-xs font-semibold mb-1">Profil de compression</label>
+          <select id="upload-preset-mode" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="profile">Photo de profil (max 800×800 px, cible 100–200 Ko)</option>
+            <option value="content">Image de contenu (max 1600 px, cible 200–400 Ko)</option>
+            <option value="tour">Visite guidée ENO (max 1920 px, cible 300–600 Ko)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cloudinary-file-input" class="block text-xs font-semibold mb-1">Choisir une image (JPEG, PNG, WebP)</label>
+          <input id="cloudinary-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="w-full text-xs text-[#64748B]">
+        </div>
+
+        <!-- Aperçu avant / après compression -->
+        <div id="compression-preview-box" class="hidden space-y-3 bg-[#F1F5F9] rounded-xl p-4 border border-slate-200">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <p class="text-[11px] font-bold text-[#64748B] mb-1">Originale</p>
+              <img id="preview-orig-img" src="" alt="Aperçu original" class="w-full h-32 object-cover rounded-lg border border-slate-200 bg-white">
+              <p id="preview-orig-size" class="text-xs font-semibold text-[#172033] mt-1"></p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold text-[#0D9488] mb-1">Compressée (WebP/Opt.)</p>
+              <img id="preview-comp-img" src="" alt="Aperçu compressé" class="w-full h-32 object-cover rounded-lg border border-[#0D9488] bg-white">
+              <p id="preview-comp-size" class="text-xs font-semibold text-[#0D9488] mt-1"></p>
+            </div>
+          </div>
+          <p id="compression-savings-text" class="text-xs font-bold text-[#10243B]"></p>
+
+          <!-- Barre de progression -->
+          <div id="upload-progress-wrap" class="hidden space-y-1">
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div id="upload-progress-bar" class="progress-bar-fill bg-[#0D9488] h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+            <p id="upload-progress-label" class="text-xs text-[#64748B]">0 %</p>
+          </div>
+
+          <button id="cloudinary-upload-btn" type="button" class="eno-btn w-full bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold py-2.5 rounded-xl text-sm">
+            Envoyer et mettre à jour mon avatar
+          </button>
+        </div>
+
+        <p id="cloudinary-status-msg" class="text-xs text-[#64748B]"></p>
+      </div>
+
+      <!-- Informations du profil & consentements -->
+      <div class="lg:col-span-6 space-y-6">
+        <form id="profile-details-form" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h2 class="text-lg font-extrabold text-[#10243B]">Mes informations personnelles</h2>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="prof-fullname" class="block text-xs font-semibold mb-1">Nom complet</label>
+              <input id="prof-fullname" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="prof-phone" class="block text-xs font-semibold mb-1">Téléphone</label>
+              <input id="prof-phone" type="text" placeholder="+221 ..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label for="prof-filiere" class="block text-xs font-semibold mb-1">Filière</label>
+              <input id="prof-filiere" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="prof-niveau" class="block text-xs font-semibold mb-1">Niveau</label>
+              <input id="prof-niveau" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="prof-commune" class="block text-xs font-semibold mb-1">Commune / Région</label>
+              <input id="prof-commune" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            </div>
+          </div>
+          <div>
+            <label for="prof-bio" class="block text-xs font-semibold mb-1">Bio</label>
+            <textarea id="prof-bio" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+          </div>
+          <button type="submit" class="eno-btn bg-[#10243B] hover:bg-slate-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm">
+            Enregistrer mes informations
+          </button>
+        </form>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2">
+          <h3 class="font-bold text-sm text-[#10243B]">Mes consentements enregistrés</h3>
+          <div id="consent-records-list" class="text-xs text-[#64748B] space-y-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SUPER ADMIN & GESTION DES CORRESPONDANTS -->
+    <section id="panel-admin" class="hidden tab-panel space-y-6">
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <form id="admin-create-staff-form" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">Pouvoir Super Administrateur</span>
+            <h2 class="text-lg font-extrabold text-[#10243B]">Créer un accès Correspondant / Parrain</h2>
+            <p class="text-xs text-[#64748B]">
+              Créez un identifiant et un mot de passe pour donner accès à un correspondant ou un parrain sur ENO CONNECT.
+            </p>
+          </div>
+
+          <div>
+            <label for="staff-fullname" class="block text-xs font-semibold mb-1">Nom complet *</label>
+            <input id="staff-fullname" type="text" required placeholder="Ex. Fatou Ndiaye" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="staff-username" class="block text-xs font-semibold mb-1">Identifiant de connexion *</label>
+              <input id="staff-username" type="text" required placeholder="ex. corresp.km1" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            </div>
+            <div>
+              <label for="staff-role" class="block text-xs font-semibold mb-1">Rôle attribué *</label>
+              <select id="staff-role" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+                <option value="correspondent">Correspondant</option>
+                <option value="mentor">Parrain (Mentor)</option>
+                <option value="admin">Administrateur</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="staff-email" class="block text-xs font-semibold mb-1">Adresse email *</label>
+            <input id="staff-email" type="email" required placeholder="correspondant@exemple.com" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="staff-password" class="block text-xs font-semibold">Mot de passe initial *</label>
+              <button id="generate-password-btn" type="button" class="text-xs font-semibold text-[#0D9488] hover:underline">Générer un mot de passe</button>
+            </div>
+            <input id="staff-password" type="text" required minlength="6" placeholder="Min. 6 caractères" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-mono">
+          </div>
+
+          <div>
+            <label for="staff-bio" class="block text-xs font-semibold mb-1">Service / Spécialité</label>
+            <input id="staff-bio" type="text" placeholder="Ex. Correspondant accueil & orientation" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+          </div>
+
+          <button id="admin-create-staff-btn" type="submit" class="eno-btn w-full bg-[#10243B] hover:bg-slate-800 text-white font-semibold py-3 rounded-xl text-sm">
+            Créer le compte et attribuer l'accès
+          </button>
+
+          <!-- Carte identifiants générés (en mémoire uniquement) -->
+          <div id="created-credentials-card" class="hidden rounded-xl border border-teal-200 bg-teal-50 p-4 space-y-2 text-xs text-teal-950">
+            <p class="font-bold">Accès créé avec succès (à transmettre maintenant) :</p>
+            <pre id="created-credentials-text" class="bg-white rounded-lg p-2.5 border border-teal-200 font-mono text-[11px] whitespace-pre-wrap"></pre>
+            <button id="copy-credentials-btn" type="button" class="font-semibold text-[#0D9488] underline">Copier les identifiants</button>
+          </div>
+        </form>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-[#10243B]">Répertoire des comptes &amp; rôles</h2>
+              <button id="refresh-admin-users-btn" type="button" class="text-xs font-semibold text-[#0D9488] hover:underline">Actualiser</button>
+            </div>
+            <div id="admin-users-list" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+            <h3 class="font-bold text-base text-[#10243B]">Journal d'activité récent</h3>
+            <div id="admin-activity-logs" class="space-y-2 text-xs text-[#64748B] max-h-60 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/media-uploader.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/workspace.js"></script>
+</body>
+</html>

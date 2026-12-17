@@ -14,7 +14,9 @@
       "assets/photos_originales/**",
       "assets/video/**",
       "docs/**",
-      "README.md"
+      "supabase/**",
+      "README.md",
+      "SUPABASE_SETUP.md"
     ],
     "headers": [
       {

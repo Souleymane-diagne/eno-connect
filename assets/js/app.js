@@ -823,7 +823,6 @@
 
   /* -------------------- Initialisation -------------------- */
   document.addEventListener("DOMContentLoaded", function () {
-    initMobileNav();
     initMapAndLocation();
     initTourControls();
     initSearchControls();

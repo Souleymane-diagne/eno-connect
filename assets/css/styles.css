@@ -1,10 +1,12 @@
-/* Styles complémentaires à Tailwind CSS pour ENO CONNECT */
+/* Design System & Animations légères — ENO CONNECT (EdTech Startup Style) */
 :root {
   --eno-navy: #10243B;
   --eno-teal: #0D9488;
   --eno-teal-dark: #0F766E;
   --eno-slate: #F1F5F9;
   --eno-white: #FFFFFF;
+  --eno-text: #172033;
+  --eno-muted: #64748B;
 }
 
 html {
@@ -12,33 +14,142 @@ html {
 }
 
 body {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--eno-slate);
-  color: var(--eno-navy);
+  color: var(--eno-text);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Accessibilité : anneau de focus net */
+/* Anneau de focus accessible */
 :focus-visible {
   outline: 3px solid var(--eno-teal);
   outline-offset: 2px;
 }
 
-/* Conteneur de carte Leaflet sécurisé */
+/* Grille subtile style Linear / Vercel */
+.eno-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Cartes interactives légères */
+.eno-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease;
+}
+
+.eno-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -14px rgba(16, 36, 59, 0.14);
+}
+
+/* Boutons travaillés */
+.eno-btn {
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.eno-btn:active {
+  transform: scale(0.98);
+}
+
+/* 1 & 2. Apparition progressive au défilement (fade-in + slide-up) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3. Transition douce d'entrée de page */
+@keyframes enoPageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: enoPageFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 7. Skeleton loaders */
+@keyframes enoShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: enoShimmer 1.35s infinite linear;
+  border-radius: 0.75rem;
+}
+
+/* 8. Micro-interaction notification pulse */
+@keyframes enoBadgePop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.badge-pop {
+  animation: enoBadgePop 0.32s ease;
+}
+
+/* 9. Menu mobile fluide */
+.mobile-nav-panel {
+  transition: max-height 0.28s ease, opacity 0.22s ease;
+}
+
+/* 10. Animation des modales */
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop:not([hidden]) .modal-panel {
+  animation: enoModalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes enoModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 11. Barre de progression animée */
+.progress-bar-fill {
+  transition: width 0.25s ease;
+}
+
+/* 12. Transition panneaux tableau de bord */
+.tab-panel {
+  animation: enoPageFade 0.24s ease both;
+}
+
+/* Conteneur carte Leaflet */
 #eno-map {
   min-height: 320px;
   z-index: 1;
 }
 
-/* Transitions douces sans surcharge */
-.eno-card {
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-
-.eno-card:hover {
-  transform: translateY(-2px);
-}
-
-/* Barre de vignettes horizontale accessible sur mobile */
+/* Scrollbar vignettes */
 .thumb-strip::-webkit-scrollbar {
   height: 8px;
 }
@@ -53,17 +164,26 @@ body {
   border-radius: 9999px;
 }
 
-/* Masquage propre des modales */
-.modal-backdrop[hidden] {
-  display: none;
-}
-
-/* Respect des préférences d'animation réduite */
+/* Accessibilité : respecter prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .eno-card {
-    transition: none;
+  .eno-card,
+  .eno-btn,
+  .reveal-on-scroll,
+  .page-enter,
+  .modal-backdrop:not([hidden]) .modal-panel,
+  .tab-panel,
+  .progress-bar-fill {
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .skeleton {
+    animation: none !important;
   }
 }

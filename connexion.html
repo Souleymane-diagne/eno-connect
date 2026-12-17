@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion &amp; Inscription — ENO CONNECT</title>
+  <meta name="description" content="Connectez-vous ou rejoignez ENO CONNECT pour accéder au parrainage, aux demandes d'accompagnement et à la messagerie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-[#F1F5F9] text-[#172033] min-h-screen flex flex-col page-enter">
+  <div class="bg-[#10243B] text-slate-200 text-xs py-2 px-4 text-center border-b border-white/10">
+    <span>Initiative étudiante indépendante — <strong>ENO CONNECT</strong> n'est pas un service officiel de l'UN-CHK.</span>
+  </div>
+
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-[#10243B] text-lg tracking-tight">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#10243B] text-white text-xs font-extrabold">EC</span>
+        <span>ENO <span class="text-[#0D9488]">CONNECT</span></span>
+      </a>
+      <nav class="flex items-center gap-4 text-sm font-medium text-[#64748B]">
+        <a href="index.html" class="hover:text-[#0D9488]">Accueil</a>
+        <a href="decouvrir-eno.html" class="hover:text-[#0D9488]">Découvrir l'ENO</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 grid lg:grid-cols-12 gap-8 items-center">
+    <!-- Colonne présentation -->
+    <section class="lg:col-span-5 space-y-6">
+      <div class="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3.5 py-1 text-xs font-semibold text-[#0D9488]">
+        Espace sécurisé Supabase Auth
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#10243B] leading-tight">
+        « Un étudiant accompagné, une communauté renforcée. »
+      </h1>
+      <p class="text-sm sm:text-base text-[#64748B] leading-relaxed">
+        Accédez à votre tableau de bord personnel pour déposer une demande d'aide, joindre des justificatifs privés, échanger en temps réel avec les correspondants ou être suivi par un parrain.
+      </p>
+      <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+        <img src="assets/media/photos/eno-04.jpg" alt="Hall Information et Orientation de l'ENO de Keur Massar" class="w-full h-44 object-cover">
+        <div class="p-4 text-xs text-[#64748B] space-y-1">
+          <p class="font-bold text-[#10243B]">Accès Correspondants &amp; Parrains</p>
+          <p>Les correspondants créés par le Super Administrateur peuvent se connecter avec leur <strong>email</strong> ou leur <strong>identifiant unique</strong> et leur mot de passe.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colonne formulaire -->
+    <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="flex rounded-xl bg-[#F1F5F9] p-1" role="tablist" aria-label="Mode d'authentification">
+        <button id="tab-login" type="button" role="tab" aria-selected="true" class="flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-[#10243B] shadow-sm">
+          Connexion
+        </button>
+        <button id="tab-signup" type="button" role="tab" aria-selected="false" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-[#64748B] hover:text-[#10243B]">
+          Créer un compte étudiant
+        </button>
+      </div>
+
+      <!-- Zone message statut -->
+      <div id="auth-alert" class="hidden rounded-xl border p-3.5 text-sm" role="alert"></div>
+
+      <!-- Formulaire Connexion -->
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-identifier" class="block text-xs font-semibold text-[#172033] mb-1.5">Email ou identifiant</label>
+          <input id="login-identifier" type="text" required autocomplete="username" placeholder="ex. etudiant@exemple.com ou prenom.nom" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm focus:border-[#0D9488]">
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="login-password" class="block text-xs font-semibold text-[#172033]">Mot de passe</label>
+            <button id="forgot-password-btn" type="button" class="text-xs font-semibold text-[#0D9488] hover:underline">Mot de passe oublié ?</button>
+          </div>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm focus:border-[#0D9488]">
+        </div>
+
+        <button id="login-submit-btn" type="submit" class="eno-btn w-full bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold py-3 rounded-xl text-sm shadow-sm">
+          Se connecter à mon espace
+        </button>
+      </form>
+
+      <!-- Formulaire Inscription -->
+      <form id="signup-form" class="hidden space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="signup-fullname" class="block text-xs font-semibold text-[#172033] mb-1.5">Nom complet *</label>
+            <input id="signup-fullname" type="text" required placeholder="Prénom Nom" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+          </div>
+          <div>
+            <label for="signup-username" class="block text-xs font-semibold text-[#172033] mb-1.5">Identifiant (optionnel)</label>
+            <input id="signup-username" type="text" placeholder="ex. moussa.diop" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label for="signup-email" class="block text-xs font-semibold text-[#172033] mb-1.5">Adresse email *</label>
+          <input id="signup-email" type="email" required autocomplete="email" placeholder="vous@exemple.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+        </div>
+
+        <div>
+          <label for="signup-password" class="block text-xs font-semibold text-[#172033] mb-1.5">Mot de passe (min. 6 caractères) *</label>
+          <input id="signup-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Choisissez un mot de passe sûr" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label for="signup-filiere" class="block text-xs font-semibold text-[#172033] mb-1.5">Filière</label>
+            <input id="signup-filiere" type="text" placeholder="Ex. IDA, MIC, SEG..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+          </div>
+          <div>
+            <label for="signup-niveau" class="block text-xs font-semibold text-[#172033] mb-1.5">Niveau</label>
+            <select id="signup-niveau" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+              <option value="">Choisir</option>
+              <option value="L1">Licence 1</option>
+              <option value="L2">Licence 2</option>
+              <option value="L3">Licence 3</option>
+              <option value="Master">Master</option>
+              <option value="Visiteur">Nouvel admis / Visiteur</option>
+            </select>
+          </div>
+          <div>
+            <label for="signup-commune" class="block text-xs font-semibold text-[#172033] mb-1.5">Commune / Région</label>
+            <input id="signup-commune" type="text" placeholder="Ex. Keur Massar, Thiès" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+          </div>
+        </div>
+
+        <label class="flex items-start gap-2.5 text-xs text-[#64748B] bg-[#F1F5F9] p-3 rounded-xl cursor-pointer">
+          <input id="signup-consent" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-[#0D9488]">
+          <span>
+            J'accepte que mes informations de profil soient traitées dans le cadre de l'initiative indépendante <strong>ENO CONNECT</strong> pour mon accompagnement étudiant (enregistré dans <code>consent_records</code>).
+          </span>
+        </label>
+
+        <button id="signup-submit-btn" type="submit" class="eno-btn w-full bg-[#10243B] hover:bg-slate-800 text-white font-semibold py-3 rounded-xl text-sm shadow-sm">
+          Créer mon compte étudiant
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
